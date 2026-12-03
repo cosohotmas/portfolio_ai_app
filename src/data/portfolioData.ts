@@ -20,8 +20,10 @@ export interface ProjectItem {
   logObservabilityUsed: string[];
   keyOutcome: string;
   techStack: string[];
-  githubUrl: string;
+  githubUrl?: string;
   demoUrl?: string;
+  videoUrl?: string;
+  hashtags?: string[];
   coverImage: string;
   coverAlt: string;
   gallery?: ProjectGalleryItem[];
@@ -323,6 +325,48 @@ export const PROJECTS: ProjectItem[] = [
     demoUrl: 'https://bam-seojae.vercel.app/',
     coverImage: '/src/assets/images/project_voice_cooking_visual_1795666504109.jpg',
     coverAlt: '밤의 서재 AI 수면 동화 생성 및 실시간 음성 낭독 서비스',
+    featured: true,
+  },
+  {
+    id: 'project-cyberpunk-intro',
+    category: 'ai',
+    categoryLabel: 'AI 숏무비 · Google Flow · 원테이크',
+    title: '사이버 펑크 뮤비 인트로 — 28초 원테이크 AI 숏무비',
+    shortTitle: '사이버 펑크 뮤비 인트로',
+    subtitle:
+      '평온한 서울의 마천루와 모노레일 선로 위를 비추는 드론의 시선에서 빌딩 숲을 원테이크로 파고들어 공중 스카이브릿지 교전으로 이어지는 28초 사이버펑크 액션 숏무비 인트로.',
+    role: 'AI 영상 연출 · 프롬프트 디렉팅 · Google Flow',
+    period: '2026 AI 숏무비 (28s)',
+    summary:
+      '평온한 서울의 마천루와 모노레일 선로 위를 비추는 드론의 시선.\n빌딩 숲 사이를 원테이크로 파고든 끝에 마주한 공중 스카이브릿지, 그곳에서 홀로 드론 부대와 맞서는 요원의 교전이 시작됩니다.\n\n35mm 필름 질감과 끊기지 않는 원테이크 동선으로 담아낸 28초 사이버펑크 액션 숏무비 인트로입니다.\n(다음 편에서는 베일에 싸인 라이벌 요원이 등장합니다!)',
+    architectureHighlights: [
+      '서울 마천루·모노레일 선로 상공 드론 시선에서 빌딩 숲을 관통해 공중 스카이브릿지 근접 교전까지 이어지는 28초 원테이크 카메라 워킹 연출',
+      'Google Flow 기반 35mm 필름 질감·역광 톤앤매너 유지 및 스카이브릿지 위 요원 대 드론 부대 액션 시퀀스 구현',
+      '9:16 세로형 숏츠 포맷 최적화 및 차기 에피소드(베일에 싸인 라이벌 요원 등장)로 이어지는 내러티브 인트로 설계',
+    ],
+    logObservabilityUsed: [
+      '28s One-Take Camera Continuity',
+      '35mm Film Grain & Lighting Consistency',
+      '9:16 Vertical Shorts Framing',
+    ],
+    keyOutcome:
+      'Google Flow 기반 35mm 필름 질감의 28초 원테이크 사이버펑크 액션 AI 숏무비 인트로 제작',
+    techStack: ['Google Flow', 'AI Film Direction', 'One-Take Shot', '35mm Film Look', '9:16 Shorts'],
+    hashtags: [
+      '#사이버펑크',
+      '#AI숏무비',
+      '#원테이크',
+      '#드론샷',
+      '#AI영상제작',
+      '#숏츠',
+      '#사이버펑크액션',
+      '#35mm필름',
+      '#GoogleFlow',
+      '#AI영화',
+    ],
+    videoUrl: '/assets/aistudio/Shot_ai_movie_8265836c.mp4',
+    coverImage: '/assets/aistudio/Shot_ai_movie_8265836c.mp4',
+    coverAlt: '사이버 펑크 뮤비 인트로 28초 원테이크 AI 숏무비',
     featured: true,
   },
   {

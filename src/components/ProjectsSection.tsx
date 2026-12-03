@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, ExternalLink, Layers, X } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, Film, Layers, Play, X } from 'lucide-react';
 import { PROJECTS, ProjectCategory, ProjectItem } from '../data/portfolioData';
 
 type FilterType = 'all' | ProjectCategory;
@@ -160,21 +160,41 @@ export default function ProjectsSection() {
                       isHeroFeature ? 'aspect-[16/9] lg:aspect-[21/10]' : 'aspect-[4/3]'
                     }`}
                   >
-                    <ProjectCover
-                      src={project.coverImage}
-                      alt={project.coverAlt}
-                      fallbackTitle={project.shortTitle}
-                      alignTop={Boolean(project.gallery?.length)}
-                    />
+                    {project.videoUrl ? (
+                      <video
+                        src={project.videoUrl}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        preload="metadata"
+                        aria-label={project.coverAlt}
+                        className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
+                      />
+                    ) : (
+                      <ProjectCover
+                        src={project.coverImage}
+                        alt={project.coverAlt}
+                        fallbackTitle={project.shortTitle}
+                        alignTop={Boolean(project.gallery?.length)}
+                      />
+                    )}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent pointer-events-none" />
                     <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between gap-3">
                       <span className="text-xs font-medium text-zinc-200">
                         {project.categoryLabel} · {project.period}
                       </span>
-                      <span className="text-xs font-medium text-[#67E8F9] whitespace-nowrap shrink-0">
-                        {project.gallery?.length
-                          ? `실제 화면 ${project.gallery.length}장 보기 →`
-                          : '상세 아키텍처 보기 →'}
+                      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#67E8F9] whitespace-nowrap shrink-0">
+                        {project.videoUrl ? (
+                          <>
+                            <Play className="w-3.5 h-3.5 fill-current" />
+                            <span>영상 재생하기 →</span>
+                          </>
+                        ) : project.gallery?.length ? (
+                          `실제 화면 ${project.gallery.length}장 보기 →`
+                        ) : (
+                          '상세 아키텍처 보기 →'
+                        )}
                       </span>
                     </div>
                   </div>
@@ -205,15 +225,17 @@ export default function ProjectsSection() {
 
                 <div className="px-6 py-3.5 border-t border-zinc-200/80 dark:border-white/10 bg-zinc-50/70 dark:bg-white/[0.02] flex items-center justify-between gap-4">
                   <div className="flex items-center gap-4 text-xs font-medium">
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white transition-colors whitespace-nowrap shrink-0"
-                    >
-                      <span>GitHub</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </a>
+                    {project.githubUrl && (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white transition-colors whitespace-nowrap shrink-0"
+                      >
+                        <span>GitHub</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+                    )}
                     {project.demoUrl && (
                       <a
                         href={project.demoUrl}
@@ -224,6 +246,16 @@ export default function ProjectsSection() {
                         <span>라이브 데모</span>
                         <ExternalLink className="w-3.5 h-3.5" />
                       </a>
+                    )}
+                    {project.videoUrl && !project.githubUrl && !project.demoUrl && (
+                      <button
+                        type="button"
+                        onClick={() => openProjectModal(project)}
+                        className="inline-flex items-center gap-1.5 text-[#0891B2] dark:text-[#22D3EE] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+                      >
+                        <Film className="w-3.5 h-3.5" />
+                        <span>AI 숏무비 감상</span>
+                      </button>
                     )}
                   </div>
 
@@ -254,7 +286,40 @@ export default function ProjectsSection() {
             className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl border border-zinc-200 dark:border-white/15 bg-white dark:bg-[#141418] text-zinc-950 dark:text-zinc-50 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            {selectedProject.gallery && selectedProject.gallery.length > 0 ? (
+            {selectedProject.videoUrl ? (
+              <div className="border-b border-zinc-200 dark:border-white/10 bg-zinc-950">
+                <div className="relative flex items-center justify-center bg-[#06070a] px-4 py-6">
+                  <video
+                    src={selectedProject.videoUrl}
+                    controls
+                    autoPlay
+                    loop
+                    playsInline
+                    preload="metadata"
+                    className="h-[400px] sm:h-[520px] w-auto max-w-full rounded-xl border border-white/10 shadow-2xl bg-black"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setSelectedProject(null)}
+                    aria-label="모달 닫기"
+                    className="absolute top-3 right-3 inline-flex items-center justify-center w-10 h-10 rounded-full bg-black/70 border border-white/15 text-white hover:bg-black transition-colors cursor-pointer"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
+                <div className="px-6 sm:px-8 py-5 bg-white dark:bg-[#141418] border-t border-zinc-200 dark:border-white/10">
+                  <p className="text-xs font-medium text-[#0891B2] dark:text-[#22D3EE]">
+                    {selectedProject.categoryLabel} · {selectedProject.role} · {selectedProject.period}
+                  </p>
+                  <h3
+                    id="project-modal-title"
+                    className="text-xl sm:text-2xl font-bold text-zinc-950 dark:text-white mt-1"
+                  >
+                    {selectedProject.title}
+                  </h3>
+                </div>
+              </div>
+            ) : selectedProject.gallery && selectedProject.gallery.length > 0 ? (
               <div className="border-b border-zinc-200 dark:border-white/10 bg-zinc-950">
                 <div className="relative aspect-[16/9] w-full bg-zinc-950 overflow-hidden">
                   <ProjectCover
@@ -344,9 +409,15 @@ export default function ProjectsSection() {
             )}
 
             <div className="p-6 sm:p-8 space-y-6">
-              <p className="text-sm sm:text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
+              <p className="text-sm sm:text-base leading-relaxed text-zinc-700 dark:text-zinc-300 whitespace-pre-line">
                 {selectedProject.summary}
               </p>
+
+              {selectedProject.hashtags && selectedProject.hashtags.length > 0 && (
+                <p className="font-mono-tabular text-xs leading-relaxed text-[#0891B2] dark:text-[#22D3EE]">
+                  {selectedProject.hashtags.join(' ')}
+                </p>
+              )}
 
               <div className="p-4 rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-white/[0.03] space-y-1">
                 <span className="text-xs font-medium text-[#0891B2] dark:text-[#22D3EE]">
@@ -359,7 +430,9 @@ export default function ProjectsSection() {
 
               <div className="space-y-3">
                 <h4 className="text-sm font-bold text-zinc-950 dark:text-zinc-100">
-                  아키텍처 및 문제 해결 하이라이트
+                  {selectedProject.videoUrl
+                    ? '영상 연출 및 제작 하이라이트'
+                    : '아키텍처 및 문제 해결 하이라이트'}
                 </h4>
                 <ul className="space-y-2.5 text-sm text-zinc-700 dark:text-zinc-300">
                   {selectedProject.architectureHighlights.map((item, idx) => (
@@ -376,7 +449,7 @@ export default function ProjectsSection() {
               {selectedProject.logObservabilityUsed.length > 0 && (
                 <div className="pt-4 border-t border-zinc-200 dark:border-white/10 space-y-1.5">
                   <h4 className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">
-                    활용한 로그 · 관측성 지표
+                    {selectedProject.videoUrl ? '제작 사양 · 디테일' : '활용한 로그 · 관측성 지표'}
                   </h4>
                   <p className="text-sm text-zinc-800 dark:text-zinc-200">
                     {selectedProject.logObservabilityUsed.join(' · ')}
@@ -395,15 +468,17 @@ export default function ProjectsSection() {
 
               <div className="pt-4 border-t border-zinc-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-3">
-                  <a
-                    href={selectedProject.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-lg border border-zinc-300 dark:border-white/15 text-xs font-semibold text-zinc-900 dark:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-white/5 transition-colors whitespace-nowrap shrink-0"
-                  >
-                    <span>GitHub 저장소</span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </a>
+                  {selectedProject.githubUrl && (
+                    <a
+                      href={selectedProject.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-lg border border-zinc-300 dark:border-white/15 text-xs font-semibold text-zinc-900 dark:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-white/5 transition-colors whitespace-nowrap shrink-0"
+                    >
+                      <span>GitHub 저장소</span>
+                      <ArrowUpRight className="w-4 h-4" />
+                    </a>
+                  )}
 
                   {selectedProject.demoUrl && (
                     <a
