@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, ExternalLink, Film, Layers, Play, X } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, Film, Gamepad2, Layers, Play, X } from 'lucide-react';
 import { PROJECTS, ProjectCategory, ProjectItem } from '../data/portfolioData';
 
 type FilterType = 'all' | ProjectCategory;
@@ -18,12 +18,118 @@ const FILTER_OPTIONS: { id: FilterType; label: string }[] = [
     id: 'data',
     label: `NLP · 데이터 분석 (${PROJECTS.filter((p) => p.category === 'data').length})`,
   },
+  {
+    id: 'archive',
+    label: `아카이브 게임 (${PROJECTS.filter((p) => p.category === 'archive').length})`,
+  },
 ];
+
+function MoonKnightVisual() {
+  return (
+    <div className="relative w-full h-full overflow-hidden bg-gradient-to-b from-[#040715] via-[#0b1026] to-[#162046] select-none">
+      <svg
+        viewBox="0 0 800 500"
+        preserveAspectRatio="xMidYMid slice"
+        className="w-full h-full"
+        aria-hidden="true"
+      >
+        <defs>
+          <radialGradient id="moonGlow" cx="78%" cy="22%" r="36%">
+            <stop offset="0%" stopColor="#ffd76a" stopOpacity="0.32" />
+            <stop offset="60%" stopColor="#8fa4ff" stopOpacity="0.1" />
+            <stop offset="100%" stopColor="#0b1026" stopOpacity="0" />
+          </radialGradient>
+          <radialGradient id="portalGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#ffd76a" stopOpacity="0.85" />
+            <stop offset="55%" stopColor="#22d3ee" stopOpacity="0.35" />
+            <stop offset="100%" stopColor="#0b1026" stopOpacity="0" />
+          </radialGradient>
+          <radialGradient id="potionGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#7cf5c0" stopOpacity="0.65" />
+            <stop offset="100%" stopColor="#7cf5c0" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+
+        <rect width="800" height="500" fill="url(#moonGlow)" />
+
+        {/* Starfield */}
+        <circle cx="95" cy="72" r="2" fill="#f7fbff" opacity="0.85" />
+        <circle cx="170" cy="118" r="1.5" fill="#ffd76a" opacity="0.9" />
+        <circle cx="245" cy="58" r="2.2" fill="#8fa4ff" opacity="0.8" />
+        <circle cx="330" cy="96" r="1.4" fill="#f7fbff" opacity="0.7" />
+        <circle cx="420" cy="64" r="2" fill="#ffd76a" opacity="0.85" />
+        <circle cx="515" cy="110" r="1.5" fill="#f7fbff" opacity="0.75" />
+        <circle cx="710" cy="145" r="1.8" fill="#8fa4ff" opacity="0.7" />
+
+        {/* Crescent Moon */}
+        <circle cx="628" cy="108" r="36" fill="#ffd76a" opacity="0.92" />
+        <circle cx="642" cy="98" r="32" fill="#090e23" />
+
+        {/* Distant hills */}
+        <path
+          d="M0 365 Q180 305 380 348 T800 320 L800 500 L0 500 Z"
+          fill="#10183a"
+        />
+        {/* Starlight Hill foreground */}
+        <path
+          d="M0 405 Q210 355 440 392 T800 370 L800 500 L0 500 Z"
+          fill="#182352"
+          stroke="#344068"
+          strokeWidth="2"
+        />
+
+        {/* Starlight Portal (별빛 문) */}
+        <circle cx="670" cy="316" r="68" fill="url(#portalGlow)" />
+        <ellipse
+          cx="670"
+          cy="318"
+          rx="26"
+          ry="46"
+          fill="#0d1538"
+          stroke="#ffd76a"
+          strokeWidth="3.5"
+        />
+        <ellipse
+          cx="670"
+          cy="318"
+          rx="15"
+          ry="32"
+          fill="#22d3ee"
+          fillOpacity="0.28"
+          stroke="#7cf5c0"
+          strokeWidth="1.5"
+        />
+
+        {/* Mint Starlight Potion (민트색 별빛 물약) */}
+        <circle cx="445" cy="306" r="30" fill="url(#potionGlow)" />
+        <circle cx="445" cy="306" r="11" fill="#7cf5c0" stroke="#f7fbff" strokeWidth="2" />
+        <rect x="441" y="290" width="8" height="6" rx="2" fill="#ffd76a" />
+
+        {/* Knight silhouette & Starlight Spear */}
+        <circle cx="206" cy="340" r="13" fill="#8fa4ff" />
+        <path d="M192 380 L206 350 L222 380 Z" fill="#f7fbff" />
+        <line x1="215" y1="358" x2="318" y2="338" stroke="#ffd76a" strokeWidth="3.5" strokeLinecap="round" />
+        <polygon points="318,338 304,332 307,345" fill="#ffd76a" />
+      </svg>
+
+      {/* Top Game HUD Strip */}
+      <div className="absolute top-4 left-5 right-5 flex items-center justify-between text-[11px] font-mono-tabular">
+        <div className="px-2.5 py-1 rounded-lg bg-[#080d24]/85 border border-[#344068] text-[#ffd76a]">
+          ♥ ♥ ♥ ♥ · STAGE 1 → 3
+        </div>
+        <div className="px-2.5 py-1 rounded-lg bg-[#080d24]/85 border border-[#344068] text-[#7cf5c0]">
+          ⚡가속 · ⬆점프 · 🗡️창
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function ProjectCover({
   src,
   alt,
   fallbackTitle,
+  visualVariant,
   contain = false,
   alignTop = false,
   zoomOnHover = true,
@@ -31,6 +137,7 @@ function ProjectCover({
   src: string;
   alt: string;
   fallbackTitle: string;
+  visualVariant?: ProjectItem['visualVariant'];
   contain?: boolean;
   alignTop?: boolean;
   zoomOnHover?: boolean;
@@ -41,7 +148,11 @@ function ProjectCover({
     setFailed(false);
   }, [src]);
 
-  if (failed) {
+  if (visualVariant === 'moon-knight') {
+    return <MoonKnightVisual />;
+  }
+
+  if (failed || !src) {
     return (
       <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-zinc-900 via-zinc-950 to-[#082f38]">
         <Layers className="w-8 h-8 text-[#22D3EE] mb-2" />
@@ -176,6 +287,7 @@ export default function ProjectsSection() {
                         src={project.coverImage}
                         alt={project.coverAlt}
                         fallbackTitle={project.shortTitle}
+                        visualVariant={project.visualVariant}
                         alignTop={Boolean(project.gallery?.length)}
                       />
                     )}
@@ -189,6 +301,11 @@ export default function ProjectsSection() {
                           <>
                             <Play className="w-3.5 h-3.5 fill-current" />
                             <span>영상 재생하기 →</span>
+                          </>
+                        ) : project.visualVariant === 'moon-knight' ? (
+                          <>
+                            <Gamepad2 className="w-3.5 h-3.5" />
+                            <span>조작법 · 플레이 보기 →</span>
                           </>
                         ) : project.gallery?.length ? (
                           `실제 화면 ${project.gallery.length}장 보기 →`
@@ -243,7 +360,9 @@ export default function ProjectsSection() {
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 text-[#0891B2] dark:text-[#22D3EE] hover:underline whitespace-nowrap shrink-0"
                       >
-                        <span>라이브 데모</span>
+                        <span>
+                          {project.category === 'archive' ? '게임 플레이' : '라이브 데모'}
+                        </span>
                         <ExternalLink className="w-3.5 h-3.5" />
                       </a>
                     )}
@@ -383,6 +502,7 @@ export default function ProjectsSection() {
                   src={selectedProject.coverImage}
                   alt={selectedProject.coverAlt}
                   fallbackTitle={selectedProject.shortTitle}
+                  visualVariant={selectedProject.visualVariant}
                   zoomOnHover={false}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
@@ -487,7 +607,11 @@ export default function ProjectsSection() {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-lg bg-zinc-950 text-white hover:bg-[#0891B2] dark:bg-[#22D3EE] dark:text-[#09090B] dark:hover:bg-[#06B6D4] text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
                     >
-                      <span>라이브 서비스 열기</span>
+                      <span>
+                        {selectedProject.category === 'archive'
+                          ? '지금 게임 플레이하기'
+                          : '라이브 서비스 열기'}
+                      </span>
                       <ExternalLink className="w-4 h-4" />
                     </a>
                   )}

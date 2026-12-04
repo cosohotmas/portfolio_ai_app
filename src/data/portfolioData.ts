@@ -1,4 +1,4 @@
-export type ProjectCategory = 'ai' | 'fullstack' | 'data';
+export type ProjectCategory = 'ai' | 'fullstack' | 'data' | 'archive';
 
 export interface ProjectGalleryItem {
   url: string;
@@ -26,6 +26,7 @@ export interface ProjectItem {
   hashtags?: string[];
   coverImage: string;
   coverAlt: string;
+  visualVariant?: 'moon-knight';
   gallery?: ProjectGalleryItem[];
   featured?: boolean;
 }
@@ -331,26 +332,26 @@ export const PROJECTS: ProjectItem[] = [
     id: 'project-cyberpunk-intro',
     category: 'ai',
     categoryLabel: 'AI 숏무비 · Google Flow · 원테이크',
-    title: '사이버 펑크 뮤비 인트로 — 28초 원테이크 AI 숏무비',
+    title: '사이버 펑크 뮤비 인트로 — 원테이크 AI 액션 숏무비',
     shortTitle: '사이버 펑크 뮤비 인트로',
     subtitle:
-      '평온한 서울의 마천루와 모노레일 선로 위를 비추는 드론의 시선에서 빌딩 숲을 원테이크로 파고들어 공중 스카이브릿지 교전으로 이어지는 28초 사이버펑크 액션 숏무비 인트로.',
+      '평온한 서울의 마천루와 모노레일 선로 위를 비추는 드론의 시선에서 빌딩 숲을 원테이크로 파고들어 공중 스카이브릿지 위 라이벌 요원·메카닉 부대와의 격전으로 이어지는 52초 사이버펑크 액션 숏무비.',
     role: 'AI 영상 연출 · 프롬프트 디렉팅 · Google Flow',
-    period: '2026 AI 숏무비 (28s)',
+    period: '2026 AI 숏무비 (52s)',
     summary:
-      '평온한 서울의 마천루와 모노레일 선로 위를 비추는 드론의 시선.\n빌딩 숲 사이를 원테이크로 파고든 끝에 마주한 공중 스카이브릿지, 그곳에서 홀로 드론 부대와 맞서는 요원의 교전이 시작됩니다.\n\n35mm 필름 질감과 끊기지 않는 원테이크 동선으로 담아낸 28초 사이버펑크 액션 숏무비 인트로입니다.\n(다음 편에서는 베일에 싸인 라이벌 요원이 등장합니다!)',
+      '평온한 서울의 마천루와 모노레일 선로 위를 비추는 드론의 시선.\n빌딩 숲 사이를 원테이크로 파고든 끝에 마주한 공중 스카이브릿지, 그곳에서 홀로 드론 부대와 맞서는 요원에 이어 베일에 싸인 라이벌 요원과 중무장 메카닉 분대까지 합류하는 교전이 펼쳐집니다.\n\n35mm 필름 질감과 끊기지 않는 원테이크 동선으로 담아낸 52초 사이버펑크 액션 숏무비입니다.',
     architectureHighlights: [
-      '서울 마천루·모노레일 선로 상공 드론 시선에서 빌딩 숲을 관통해 공중 스카이브릿지 근접 교전까지 이어지는 28초 원테이크 카메라 워킹 연출',
-      'Google Flow 기반 35mm 필름 질감·역광 톤앤매너 유지 및 스카이브릿지 위 요원 대 드론 부대 액션 시퀀스 구현',
-      '9:16 세로형 숏츠 포맷 최적화 및 차기 에피소드(베일에 싸인 라이벌 요원 등장)로 이어지는 내러티브 인트로 설계',
+      '서울 마천루·모노레일 선로 상공 드론 시선에서 빌딩 숲을 관통해 공중 스카이브릿지 근접 교전까지 이어지는 원테이크 카메라 워킹 연출',
+      'Google Flow 기반 35mm 필름 질감·역광 톤앤매너 유지 및 드론 격추 → 라이벌 검객 요원 등장 → 중무장 메카닉 분대 총격전까지 확장 시퀀스 구현',
+      '9:16 세로형 숏츠 포맷 최적화 및 사운드·타격 스파크·홀로그램 바이저 디테일 연출',
     ],
     logObservabilityUsed: [
-      '28s One-Take Camera Continuity',
+      '52s Continuous One-Take & Cut Extension',
       '35mm Film Grain & Lighting Consistency',
       '9:16 Vertical Shorts Framing',
     ],
     keyOutcome:
-      'Google Flow 기반 35mm 필름 질감의 28초 원테이크 사이버펑크 액션 AI 숏무비 인트로 제작',
+      'Google Flow 기반 35mm 필름 질감의 52초 원테이크 사이버펑크 액션 AI 숏무비 제작',
     techStack: ['Google Flow', 'AI Film Direction', 'One-Take Shot', '35mm Film Look', '9:16 Shorts'],
     hashtags: [
       '#사이버펑크',
@@ -364,9 +365,9 @@ export const PROJECTS: ProjectItem[] = [
       '#GoogleFlow',
       '#AI영화',
     ],
-    videoUrl: '/assets/aistudio/Shot_ai_movie_8265836c.mp4',
-    coverImage: '/assets/aistudio/Shot_ai_movie_8265836c.mp4',
-    coverAlt: '사이버 펑크 뮤비 인트로 28초 원테이크 AI 숏무비',
+    videoUrl: '/assets/aistudio/5_d113821a.mp4',
+    coverImage: '/assets/aistudio/5_d113821a.mp4',
+    coverAlt: '사이버 펑크 뮤비 인트로 원테이크 AI 숏무비',
     featured: true,
   },
   {
@@ -419,6 +420,37 @@ export const PROJECTS: ProjectItem[] = [
     demoUrl: 'https://aititude.vercel.app',
     coverImage: '/src/assets/images/project_ai_agents_visual_1795666502840.jpg',
     coverAlt: 'AI-Titude 역량 진단 시스템',
+    featured: true,
+  },
+  {
+    id: 'project-moon-knight',
+    category: 'archive',
+    categoryLabel: '아카이브 게임 · HTML5 Canvas',
+    title: '달빛 기사: 별빛 창 — 별빛 언덕 아케이드 액션 게임',
+    shortTitle: '달빛 기사: 별빛 창',
+    subtitle:
+      '별빛 언덕으로 출발해 기울기·버튼 가속과 점프·창 투척으로 민트색 별빛 물약을 챙기며 스테이지 3 별빛 문 엔딩까지 돌파하는 아카이브 게임.',
+    role: '게임 로직 · Web Audio 사운드 · Firebase 배포',
+    period: 'Archive Game',
+    summary:
+      '별빛 언덕으로 출발\n자동으로 전진합니다. 기울기(앞=가속·뒤=정지) 또는 하단 ⚡가속·⏹멈춤 버튼으로 속도를 조절하세요.\n⬆점프·🗡️창 버튼으로 조작하고, 민트색 별빛 물약을 먹으면 ♥ 1개 회복됩니다.\n별빛 문에 도착하면 스테이지 클리어! 스테이지 3을 끝내면 엔딩이에요.',
+    architectureHighlights: [
+      'HTML5 2D Canvas 기반 자동 전진 러너 엔진, 구역 5단계 × 스테이지 3(별빛 문 포탈) 및 최종 엔딩 루프 구현',
+      'DeviceOrientationEvent 기울기 센서 자동 기준점 보정(±3° 데드존·스파이크 필터)과 하단 ⚡가속·⏹멈춤·⬆점프·🗡️창 버튼 동시 지원',
+      'Web Audio API 오실레이터 합성 BGM 및 점프·투척·회복(민트 물약 #7cf5c0)·스테이지 클리어 팡파르 SFX 자체 제작',
+    ],
+    logObservabilityUsed: [
+      '60fps Canvas Loop & DPR Scaling',
+      'Tilt Calibration & Spike Filter',
+      'Web Audio API Synth BGM / SFX',
+    ],
+    keyOutcome:
+      '별도 엔진 없이 바닐라 Canvas + Web Audio + 기울기 조작으로 스테이지 3 엔딩 아케이드 웹 게임 구현 및 Firebase 호스팅 배포',
+    techStack: ['HTML5 Canvas', 'JavaScript', 'Web Audio API', 'DeviceOrientation', 'Firebase Hosting'],
+    demoUrl: 'https://project-game-moon-night-p2.web.app/',
+    coverImage: '',
+    coverAlt: '달빛 기사: 별빛 창 별빛 언덕 게임 화면',
+    visualVariant: 'moon-knight',
     featured: true,
   },
   {
