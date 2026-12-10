@@ -194,24 +194,6 @@ export default function HeroSection({
           ))}
         </div>
       </div>
-
-      {/* Editorial Section Divider Ribbon */}
-      <div className="relative z-10 border-t border-zinc-200/80 dark:border-white/10 bg-zinc-100/80 dark:bg-white/[0.02] overflow-hidden py-3">
-        <div className="animate-marquee text-xs font-medium tracking-wide text-zinc-600 dark:text-zinc-400 whitespace-nowrap">
-          {Array.from({ length: 4 }).map((_, idx) => (
-            <span key={idx} className="inline-flex items-center gap-6 px-6">
-              <span>Python · LLM · RAG · LangGraph</span>
-              <span aria-hidden="true">·</span>
-              <span>End-to-End AI Engineering</span>
-              <span aria-hidden="true">·</span>
-              <span>Frontend · Backend · Deployment</span>
-              <span aria-hidden="true">·</span>
-              <span>Observability & Reliability</span>
-              <span aria-hidden="true">·</span>
-            </span>
-          ))}
-        </div>
-      </div>
     </section>
   );
 }

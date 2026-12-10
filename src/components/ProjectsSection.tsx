@@ -288,7 +288,10 @@ export default function ProjectsSection() {
                         alt={project.coverAlt}
                         fallbackTitle={project.shortTitle}
                         visualVariant={project.visualVariant}
-                        alignTop={Boolean(project.gallery?.length)}
+                        alignTop={
+                          Boolean(project.gallery?.length) ||
+                          project.coverImage.startsWith('/assets/aistudio/')
+                        }
                       />
                     )}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent pointer-events-none" />

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
+import RuntimeStreamSection from './components/RuntimeStreamSection';
 import CorePhilosophySection from './components/CorePhilosophySection';
 import ProjectsSection from './components/ProjectsSection';
 import PostmortemSection from './components/PostmortemSection';
@@ -35,6 +36,7 @@ export default function App() {
       <Navbar onContactClick={handleScrollToContact} />
       <main className="flex-1">
         <HeroSection theme={theme} onToggleTheme={handleToggleTheme} />
+        <RuntimeStreamSection />
         <CorePhilosophySection />
         <ProjectsSection />
         <PostmortemSection />

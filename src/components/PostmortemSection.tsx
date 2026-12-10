@@ -15,14 +15,30 @@ function analyzeCustomLog(input: string): CustomAnalysisResult {
   const normalized = input.toLowerCase();
 
   const matchingPreset = LOG_PRESETS.find((preset) => {
-    if (preset.id === 'preset-race') {
-      return normalized.includes('er_dup_entry') || normalized.includes('duplicate entry') || normalized.includes('max(lot_no)') || normalized.includes('race');
+    if (preset.id === 'preset-rag') {
+      return (
+        normalized.includes('rag') ||
+        normalized.includes('similarity') ||
+        normalized.includes('citation') ||
+        normalized.includes('hallucination')
+      );
     }
-    if (preset.id === 'preset-slow') {
-      return normalized.includes('slow query') || normalized.includes('full table scan') || normalized.includes('seq scan') || normalized.includes('n+1') || normalized.includes('504');
+    if (preset.id === 'preset-langgraph') {
+      return (
+        normalized.includes('langgraph') ||
+        normalized.includes('recursion') ||
+        normalized.includes('iteration') ||
+        normalized.includes('token-budget')
+      );
     }
-    if (preset.id === 'preset-jwt') {
-      return normalized.includes('401') || normalized.includes('jwt') || normalized.includes('unauthorized') || normalized.includes('token expired');
+    if (preset.id === 'preset-inference') {
+      return (
+        normalized.includes('schema drift') ||
+        normalized.includes('latency') ||
+        normalized.includes('504') ||
+        normalized.includes('ml-inference') ||
+        normalized.includes('humidity_lag')
+      );
     }
     return false;
   });
@@ -248,7 +264,7 @@ export default function PostmortemSection() {
         </div>
 
         {/* Part 2: Interactive Log Root-Cause Analyzer */}
-        <div className="pt-12 border-t border-zinc-200 dark:border-white/10">
+        <div id="log-analyzer" className="pt-12 border-t border-zinc-200 dark:border-white/10 scroll-mt-20">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
             <div className="space-y-2 max-w-2xl">
               <p className="text-xs font-medium text-[#0891B2] dark:text-[#22D3EE]">

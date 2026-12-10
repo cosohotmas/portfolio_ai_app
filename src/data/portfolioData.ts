@@ -33,8 +33,10 @@ export interface ProjectItem {
 
 export interface CoreTrait {
   index: string;
+  hashTag: string;
   title: string;
   englishLabel: string;
+  cardSummary: string;
   headline: string;
   description: string;
   proofMetric: string;
@@ -145,48 +147,58 @@ export const DEVELOPER_PROFILE = {
 export const CORE_TRAITS: CoreTrait[] = [
   {
     index: '01',
+    hashTag: '#실험정신',
     title: 'Experimental AI',
-    englishLabel: '실험정신',
+    englishLabel: '실생활 문제 실험',
+    cardSummary: '아이디어를 가설에 두지 않고 Python · PyTorch · LLM으로 검증하는 실행력',
     headline: '실생활 문제를 Python · LLM · RAG로 풀어내는 실험가',
     description:
-      '아이디어를 가설로만 남기지 않고 PyTorch, HuggingFace, LangGraph로 빠르게 프로토타이핑하여 실제 동작하는 AI 서비스로 검증합니다.',
-    proofMetric: 'CNN 손글씨 분류 · 자전거 수요 예측 · CLIP 패션 검색 등 다수 구현',
+      '아이디어를 가설로만 남기지 않고 PyTorch, HuggingFace, Gemini API로 빠르게 프로토타이핑하여 실제 동작하는 AI 서비스로 검증합니다.',
+    proofMetric: 'CNN 손글씨 분류 · 서울 자전거 수요 예측 · CLIP 패션 검색 · 밤의 서재 등 구현',
   },
   {
     index: '02',
-    title: 'Agentic Workflow',
+    hashTag: '#에이전트_워크플로우',
+    title: 'Agentic Flow',
     englishLabel: 'LangGraph & RAG',
+    cardSummary: '지식 그래프·유사도 게이트·조건부 분기로 환각을 제어하는 에이전트 설계',
     headline: '단순 프롬프트를 넘어 상태 기반 에이전트 흐름 설계',
     description:
-      '문서 임베딩 검색(RAG)과 LangGraph의 조건부 분기·재시도 루프를 결합해 환각을 줄이고 일관된 응답 품질을 유지합니다.',
-    proofMetric: '문맥 근거 기반 검색 및 다단계 추론 파이프라인 구축',
+      '공식 약관·문서 임베딩 검색(RAG)과 지식 그래프, LangGraph 조건부 분기·재시도 상한을 결합해 환각을 줄이고 일관된 응답 품질을 유지합니다.',
+    proofMetric: '집밖은여행 7대 수단 RAG & 4단계 지식 그래프 · LangGraph 무한루프 가드 구축',
   },
   {
     index: '03',
-    title: 'End-to-End Flow',
-    englishLabel: '전체 흐름 책임',
+    hashTag: '#전체_흐름_책임',
+    title: 'End-to-End',
+    englishLabel: '프론트 · 백엔드 · 배포',
+    cardSummary: 'UI부터 백엔드 API, 데이터베이스, 프로덕션 배포까지 잇는 완결성',
     headline: '프론트엔드부터 백엔드, 배포까지 끊김 없는 제품 완성도',
     description:
-      'AI 모델만 따로 존재하는 것이 아니라 사용자가 실제로 만지는 UI, API 서버, 데이터 파이프라인, 클라우드 배포까지 한 흐름으로 엮어냅니다.',
-    proofMetric: 'OpenNadeuli · AI-Titude · Streamlit 딥러닝 웹 서비스 직접 배포',
+      'AI 모델만 따로 존재하는 것이 아니라 사용자가 실제로 만지는 React/TypeScript UI, Python/FastAPI 서버, Firestore 연동 및 Vercel·Streamlit 배포까지 한 흐름으로 엮어냅니다.',
+    proofMetric: '집밖은여행 · 밤의 서재 · OpenNadeuli · AI-Titude 상용 웹 배포 운영',
   },
   {
     index: '04',
+    hashTag: '#사용자_중심_UX',
     title: 'User-Centric UX',
-    englishLabel: '사용자 중심 & 가치전달',
+    englishLabel: '사용자 경험 설계',
+    cardSummary: '기술의 복잡함은 감추고 명쾌한 경험과 실질적 가치를 전달하는 목적의식',
     headline: '기술의 복잡함은 숨기고 사용자에게는 명쾌한 경험을 전달',
     description:
-      '데이터 전처리·SEO·UI 일관성 개선 경험을 바탕으로 사용자가 이탈하지 않고 직관적으로 가치를 얻는 인터페이스를 설계합니다.',
-    proofMetric: '이커머스 UI·SEO 최적화로 카테고리 1위 달성 · 무장애 여행 플래너 구현',
+      '이커머스 UI 일관성 개선·SEO 최적화와 무장애(Barrier-Free) 동선 설계 경험을 바탕으로 사용자가 이탈하지 않고 직관적으로 가치를 얻는 인터페이스를 구현합니다.',
+    proofMetric: '이커머스 UI·SEO 최적화 카테고리 10위 → 1위 달성 · 무장애 여행 플래너 구현',
   },
   {
     index: '05',
+    hashTag: '#끈기와_데이터',
     title: 'Relentless Grit',
-    englishLabel: '끈기와 협업',
+    englishLabel: '끈기와 병목 해결',
+    cardSummary: '데이터 정제와 추론 지연의 원인을 시각화하며 끝까지 파고드는 집요함',
     headline: '통계·데이터 병목을 끝까지 파고들어 해결하는 집요함',
     description:
-      '전처리 단계의 통계적 난관부터 모델 추론 속도, API 연동 문제까지 시각화하고 반복 검증하며 팀과 투명하게 소통합니다.',
-    proofMetric: 'Distil-Whisper 고속 STT 실험 및 K-water 드론 시계열 시스템 협업 구축',
+      '전처리 단계의 Data Leakage와 통계적 난관부터 Distil-Whisper 추론 속도, API 연동 문제까지 시각화하고 반복 검증하며 팀과 투명하게 소통합니다.',
+    proofMetric: 'Distil-Whisper 추론 6배 향상(WER < 1%) · K-water 드론 시계열 관제 구축',
   },
 ];
 
@@ -298,6 +310,51 @@ export const PROJECTS: ProjectItem[] = [
     featured: true,
   },
   {
+    id: 'project-aether-agent',
+    category: 'ai',
+    categoryLabel: '자율 AI 에이전트 · FastAPI · Vercel Cron',
+    title: 'AETHER AI Agent — ReAct 자율 추론 시뮬레이터 & 일일 브리핑 에이전트',
+    shortTitle: 'AETHER AI Agent',
+    subtitle:
+      'Planning → Thought → Action → Observation → Reflection 5단계 ReAct 자율 루프 시뮬레이터와 Python FastAPI + Gemini + Vercel Cron 기반 일일 실기 문제 자동 이메일 발송을 결합한 풀스택 AI 에이전트 플랫폼.',
+    role: 'AI 에이전트 설계 · Python FastAPI 백엔드 · 배포',
+    period: '2026 프로젝트',
+    summary:
+      '단순 일회성 질의응답을 넘어 목표 수립부터 도구 실행, 자가 검증(Self-Reflection)으로 이어지는 ReAct 자율 에이전트 아키텍처와 실전 자동화 파이프라인을 결합한 웹 애플리케이션입니다.\n\n프론트엔드에서는 3가지 실전 프리셋(React 자율 개발·Nginx 보안 로그 분석·시장 조사)과 커스텀 목표를 실행해 실시간 로그 및 결과 아티팩트를 확인할 수 있으며, 백엔드에서는 Python FastAPI와 Google Gemini API·Vercel Cron(매일 08:00 KST)을 연동해 컴활 1급 실기 문제를 구조화 JSON으로 생성하고 SMTP/Resend로 이메일 자동 발송까지 수행합니다.',
+    architectureHighlights: [
+      '5단계 ReAct 인지 루프(Planning → Thought → Action → Observation → Reflection) 시뮬레이터 및 실행 결과 아티팩트 실시간 프리뷰 구현',
+      'Python 3.11 + FastAPI Vercel Serverless(api/index.py → backend/main.py) 구축 및 Gemini API 구조화 JSON 출력을 통한 일일 시험문제 자동 생성(/api/comhwal/generate)',
+      'Vercel Cron(0 23 * * * UTC) + CRON_SECRET Bearer 검증 기반 매일 08:00 KST SMTP/Resend 이메일 자동 발송 & 무키(Zero-Key) 데모 폴백 지원',
+    ],
+    logObservabilityUsed: [
+      'ReAct Cognitive Phase Logger',
+      'FastAPI /api/health & Cron Trigger Trace',
+      'Structured JSON Schema Output',
+    ],
+    keyOutcome:
+      'React ReAct 루프 시뮬레이터 + Python FastAPI + Vercel Cron 일일 자동 이메일 브리핑 풀스택 구축 및 Vercel 라이브 배포',
+    techStack: ['React 19', 'TypeScript', 'Python FastAPI', 'Gemini API', 'Vercel Cron', 'Tailwind CSS v4'],
+    githubUrl: 'https://github.com/cosohotmas/AETHER-AI-AGENT',
+    demoUrl: 'https://aether-ai-agent-eta.vercel.app/',
+    coverImage: '/assets/aistudio/aether_preview_hero.jpg',
+    coverAlt: 'AETHER 자율 AI 에이전트 쇼케이스 및 런타임 모니터 화면',
+    gallery: [
+      {
+        url: '/assets/aistudio/aether_preview_hero.jpg',
+        label: '01. AETHER 히어로 · 런타임 모니터',
+        caption:
+          'AETHER 자율 AI 에이전트 메인 쇼케이스 및 ReAct Reasoning Engine · 외부 연동 상태·수렴 속도를 시각화한 런타임 모니터 화면입니다.',
+      },
+      {
+        url: '/assets/aistudio/aether_preview_simulator.jpg',
+        label: '02. ReAct 루프 시뮬레이터 · 채팅 샌드박스',
+        caption:
+          '시나리오 프리셋·커스텀 목표 기반 5단계 ReAct 인지 상태 추적, 실시간 런타임 로거 및 서버사이드 Gemini API 대화 샌드박스 화면입니다.',
+      },
+    ],
+    featured: true,
+  },
+  {
     id: 'project-bam-seojae',
     category: 'ai',
     categoryLabel: '생성형 AI · 실시간 TTS 스트리밍',
@@ -324,35 +381,35 @@ export const PROJECTS: ProjectItem[] = [
     techStack: ['Python', 'React', 'TypeScript', 'Web Audio API', 'Qwen TTS', 'PCM Streaming', 'Vercel'],
     githubUrl: 'https://github.com/cosohotmas/bam-seojae',
     demoUrl: 'https://bam-seojae.vercel.app/',
-    coverImage: '/src/assets/images/project_voice_cooking_visual_1795666504109.jpg',
-    coverAlt: '밤의 서재 AI 수면 동화 생성 및 실시간 음성 낭독 서비스',
+    coverImage: '/assets/aistudio/image_9ee1e7ea.png',
+    coverAlt: '밤의 서재 실제 서비스 화면 — 하루를 조용히 접는 수면 동화 생성 서비스',
     featured: true,
   },
   {
     id: 'project-cyberpunk-intro',
     category: 'ai',
-    categoryLabel: 'AI 숏무비 · Google Flow · 원테이크',
+    categoryLabel: 'AI 숏무비 · Google Flow · 사운드 믹스',
     title: '사이버 펑크 뮤비 인트로 — 원테이크 AI 액션 숏무비',
     shortTitle: '사이버 펑크 뮤비 인트로',
     subtitle:
-      '평온한 서울의 마천루와 모노레일 선로 위를 비추는 드론의 시선에서 빌딩 숲을 원테이크로 파고들어 공중 스카이브릿지 위 라이벌 요원·메카닉 부대와의 격전으로 이어지는 52초 사이버펑크 액션 숏무비.',
-    role: 'AI 영상 연출 · 프롬프트 디렉팅 · Google Flow',
-    period: '2026 AI 숏무비 (52s)',
+      '평온한 서울의 마천루와 모노레일 선로 위 드론 시선에서 빌딩 숲을 원테이크로 파고들어 공중 스카이브릿지 격전과 차원 포탈 탈출·빗속 네온 거리 착지까지 완결되는 76초 컬러 그레이딩·사운드 믹스 풀 컷.',
+    role: 'AI 영상 연출 · 컬러 그레이딩 · 사운드 디자인',
+    period: '2026 AI 숏무비 (76s)',
     summary:
-      '평온한 서울의 마천루와 모노레일 선로 위를 비추는 드론의 시선.\n빌딩 숲 사이를 원테이크로 파고든 끝에 마주한 공중 스카이브릿지, 그곳에서 홀로 드론 부대와 맞서는 요원에 이어 베일에 싸인 라이벌 요원과 중무장 메카닉 분대까지 합류하는 교전이 펼쳐집니다.\n\n35mm 필름 질감과 끊기지 않는 원테이크 동선으로 담아낸 52초 사이버펑크 액션 숏무비입니다.',
+      '평온한 서울의 마천루와 모노레일 선로 위를 비추는 드론의 시선.\n빌딩 숲 사이를 원테이크로 파고든 끝에 마주한 공중 스카이브릿지, 그곳에서 드론 부대·라이벌 검객 요원·중무장 메카닉·홀로그램 배리어 분대와의 격전을 거쳐 시안 차원 포탈로 뛰어든 뒤 빗속 네온 거리로 착지하기까지의 서사가 펼쳐집니다.\n\n35mm 필름 질감의 컬러 그레이딩과 신스·SFX 사운드 믹스로 완성한 76초 사이버펑크 액션 숏무비 최종본입니다.',
     architectureHighlights: [
-      '서울 마천루·모노레일 선로 상공 드론 시선에서 빌딩 숲을 관통해 공중 스카이브릿지 근접 교전까지 이어지는 원테이크 카메라 워킹 연출',
-      'Google Flow 기반 35mm 필름 질감·역광 톤앤매너 유지 및 드론 격추 → 라이벌 검객 요원 등장 → 중무장 메카닉 분대 총격전까지 확장 시퀀스 구현',
-      '9:16 세로형 숏츠 포맷 최적화 및 사운드·타격 스파크·홀로그램 바이저 디테일 연출',
+      '서울 마천루·모노레일 상공 드론 시선에서 스카이브릿지 근접 교전, 차원 포탈 도약 및 빗속 야간 네온 거리 착지까지 11단계 원테이크·연속 시퀀스 완결',
+      'Google Flow · PixVerse 시퀀스 조합에 35mm 필름 컬러 그레이딩과 신스 BGM · 타격음 · 포탈 사운드 디자인 통합 마스터링',
+      '9:16 세로형 숏츠 포맷 최적화 및 컷 간 일관된 캐릭터·바이저·전투 스파크 VFX 연출',
     ],
     logObservabilityUsed: [
-      '52s Continuous One-Take & Cut Extension',
-      '35mm Film Grain & Lighting Consistency',
-      '9:16 Vertical Shorts Framing',
+      '76s Full Cut (1→11 Continuity)',
+      'Color Grading & Sound Mixing Master',
+      '35mm Film Look · 9:16 Shorts',
     ],
     keyOutcome:
-      'Google Flow 기반 35mm 필름 질감의 52초 원테이크 사이버펑크 액션 AI 숏무비 제작',
-    techStack: ['Google Flow', 'AI Film Direction', 'One-Take Shot', '35mm Film Look', '9:16 Shorts'],
+      '컬러 그레이딩과 사운드 믹싱까지 마스터링한 76초 원테이크 사이버펑크 액션 AI 숏무비 최종본 제작',
+    techStack: ['Google Flow', 'PixVerse', 'Color Grading', 'Sound Mixing', '35mm Film Look', '9:16 Shorts'],
     hashtags: [
       '#사이버펑크',
       '#AI숏무비',
@@ -365,9 +422,9 @@ export const PROJECTS: ProjectItem[] = [
       '#GoogleFlow',
       '#AI영화',
     ],
-    videoUrl: '/assets/aistudio/5_d113821a.mp4',
-    coverImage: '/assets/aistudio/5_d113821a.mp4',
-    coverAlt: '사이버 펑크 뮤비 인트로 원테이크 AI 숏무비',
+    videoUrl: '/assets/aistudio/cyberpunk_intro_1_to_11_graded_sound_6a605de9.mp4',
+    coverImage: '/assets/aistudio/cyberpunk_intro_1_to_11_graded_sound_6a605de9.mp4',
+    coverAlt: '사이버 펑크 뮤비 인트로 원테이크 AI 숏무비 76초 컬러 그레이딩 사운드 최종본',
     featured: true,
   },
   {
@@ -392,34 +449,39 @@ export const PROJECTS: ProjectItem[] = [
     techStack: ['TypeScript', 'HTML/CSS', 'Public Data API', 'Rule-Based Engine', 'Vercel'],
     githubUrl: 'https://github.com/cosohotmas/OpenNadeuli',
     demoUrl: 'https://opennadeuli.vercel.app',
-    coverImage: '/src/assets/images/hero_developer_workspace_1795666502914.jpg',
-    coverAlt: 'OpenNadeuli 무장애 여행 일정 플래너 아키텍처',
+    coverImage: '/assets/aistudio/image_4aaf07c5.png',
+    coverAlt: '오픈나들이 휠체어·보행 약자를 위한 무장애 관광 AI 에이전트 실제 화면',
     featured: true,
   },
   {
     id: 'project-aititude',
     category: 'ai',
-    categoryLabel: 'AI 서비스 · 풀스택',
-    title: 'AI-Titude — AI 활용 역량 진단 및 레벨 테스트 플랫폼',
-    shortTitle: 'AI-Titude',
+    categoryLabel: 'AI 실무 워크숍 · 프롬프트 엔지니어링',
+    title: 'AI 민원 실무 워크숍 (AI-Titude) — 10단계 공공기관 민원 프롬프트 실습 플랫폼',
+    shortTitle: 'AI 민원 실무 워크숍 (AI-Titude)',
     subtitle:
-      '사용자의 프롬프트 활용도와 AI 이해도를 입체적으로 진단하고 맞춤형 피드백을 제공하는 TypeScript 기반 인터랙티브 웹 앱',
-    role: '풀스택 개발 · 서비스 설계',
-    period: '2026 프로젝트',
+      '신입 주무관 10단계 가이드부터 프롬프트 7원칙 퀴즈·실시간 프롬프트 조립 보드, 개인정보 비식별화·환각 통제 평가, 맞춤형 민원 프롬프트 생성기까지 구현한 인터랙티브 현업 실습 웹앱',
+    role: '커리큘럼 설계 · 프론트엔드 개발 · 배포',
+    period: '2026 업데이트',
     summary:
-      '생성형 AI 시대에 개인의 AI 활용 수준을 객관적으로 점검할 수 있도록 문항 설계, 상태 기반 진단 플로우, 결과 리포트 화면을 TypeScript로 구현하고 Vercel에 배포했습니다.',
+      '공공기관 실무자 및 직무 교육 수강생이 생성형 AI로 실제 민원 답변을 안전하고 설득력 있게 작성할 수 있도록 10단계 인터랙티브 실습 웹앱으로 전면 개편했습니다.\n\n신입 주무관(김주무관)과 미니 AI 도우미의 10단계 인포그래픽 가이드로 시작해 3종 민원 사례(불법 주정차·청년 월세·공원 보수)를 선택하고, 2~8단계 프롬프트 7원칙 퀴즈를 풀면 우측 실시간 프롬프트 조립 보드가 완성됩니다. 9단계 종합 실전 평가와 10단계 맞춤형 프롬프트 생성기·셀프 점검표까지 제공하며 Vercel에 배포했습니다.',
     architectureHighlights: [
-      '단계별 문항 진행 상태 관리 및 응답 점수 가중치 산출 엔진 구현',
-      '타입 안전한 TypeScript 기반 컴포넌트 설계 및 반응형 진단 리포트 UI 구축',
-      'Vercel 기반 지속적 배포(CD) 환경 구성 및 빠른 초기 로딩 최적화',
+      '인트로 10단계 가이드(김주무관·미니 AI 도우미 일러스트) → 1단계 3대 민원 사례 선택 → 2~8단계 퀴즈 연동 실시간 프롬프트 조립 보드 구현',
+      '프롬프트 7원칙(역할·맥락 분리·개인정보 비식별화·4단 답변 구조·분량 제어·환각 통제·반복 개선) 및 9단계 결함 진단 종합 평가 구성',
+      '10단계 맞춤형 프롬프트 생성기(기관명·부서명·어조 선택), 3종 완성 예제 원클릭 복사, 최종 검수 체크리스트 및 Vercel 배포',
     ],
-    logObservabilityUsed: ['Vercel Runtime Logs', 'Client State Validation'],
-    keyOutcome: 'AI 활용 레벨 진단 웹 애플리케이션 구축 및 Vercel 상용 배포 완료',
-    techStack: ['TypeScript', 'React', 'Tailwind CSS', 'State Management', 'Vercel'],
+    logObservabilityUsed: [
+      '10-Step Interactive State Flow',
+      'Real-Time Prompt Block Assembly',
+      'PII Masking & Hallucination Guard Quiz',
+    ],
+    keyOutcome:
+      '공공기관 민원 응대 프롬프트 7원칙 학습 · 실시간 조립 · 맞춤 생성기까지 10단계 워크숍 웹앱 개편 및 Vercel 라이브 운영',
+    techStack: ['React 19', 'TypeScript', 'Vite 8', 'Tailwind CSS v4', 'Motion', 'Vercel'],
     githubUrl: 'https://github.com/cosohotmas/ai_titude',
-    demoUrl: 'https://aititude.vercel.app',
-    coverImage: '/src/assets/images/project_ai_agents_visual_1795666502840.jpg',
-    coverAlt: 'AI-Titude 역량 진단 시스템',
+    demoUrl: 'https://aititude.vercel.app/',
+    coverImage: '/assets/aistudio/image_1e26ff18.png',
+    coverAlt: 'AI 민원 실무 워크숍 (AI-Titude) 신입 주무관 10단계 가이드 실제 화면',
     featured: true,
   },
   {
@@ -754,7 +816,7 @@ export const ARSENAL_TOOLS: ArsenalTool[] = [
     name: 'Python / FastAPI',
     focus: 'AI Serving & Async API',
     summary: '비동기 AI 백엔드 구축, Pydantic 입출력 계약 검증, 모델 추론 API 서빙',
-    appliedIn: ['밤의 서재 (Bam-Seojae)', 'Distil-Whisper', 'CLIP Fashion Search'],
+    appliedIn: ['AETHER AI Agent', '밤의 서재 (Bam-Seojae)', 'Distil-Whisper'],
     capabilityNote: '요청 경계에서 Pydantic으로 스키마를 검증해 잘못된 페이로드가 AI 모델로 유입되지 않도록 차단합니다.',
     proficiency: 95,
   },
@@ -831,7 +893,7 @@ export const ARSENAL_TOOLS: ArsenalTool[] = [
     name: 'Vercel / Streamlit / Docker / Git',
     focus: 'Serverless & Container',
     summary: '서버리스 웹 배포(Vercel), ML 데모 서빙(Streamlit), 컨테이너 기반 일관된 실행 환경',
-    appliedIn: ['집밖은여행 (Jibak-eun Travel)', '밤의 서재 (Bam-Seojae)', 'OpenNadeuli'],
+    appliedIn: ['집밖은여행 (Jibak-eun Travel)', 'AETHER AI Agent', '밤의 서재 (Bam-Seojae)'],
     capabilityNote: '로컬 실험 코드를 누구나 접속할 수 있는 라이브 서비스로 빠르게 배포하고 운영 로그를 관리합니다.',
     proficiency: 89,
   },
