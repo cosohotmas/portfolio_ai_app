@@ -312,28 +312,35 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'project-aether-agent',
     category: 'ai',
-    categoryLabel: '자율 AI 에이전트 · FastAPI · Vercel Cron',
-    title: 'AETHER AI Agent — ReAct 자율 추론 시뮬레이터 & 일일 브리핑 에이전트',
+    categoryLabel: '자율 AI 에이전트 · Search Grounding · FastAPI',
+    title: 'AETHER AI Agent — ReAct 자율 에이전트 · Google Search 가격 비교 & 일일 브리핑',
     shortTitle: 'AETHER AI Agent',
     subtitle:
-      'Planning → Thought → Action → Observation → Reflection 5단계 ReAct 자율 루프 시뮬레이터와 Python FastAPI + Gemini + Vercel Cron 기반 일일 실기 문제 자동 이메일 발송을 결합한 풀스택 AI 에이전트 플랫폼.',
+      '5단계 ReAct 자율 루프 시뮬레이터, Google Search 그라운딩 기반 실시간 상품 가격 비교 챗봇(ShoppingPriceBot), Python FastAPI + Vercel Cron 기반 일일 실기 문제 브리핑을 결합한 풀스택 AI 에이전트 플랫폼.',
     role: 'AI 에이전트 설계 · Python FastAPI 백엔드 · 배포',
     period: '2026 프로젝트',
     summary:
-      '단순 일회성 질의응답을 넘어 목표 수립부터 도구 실행, 자가 검증(Self-Reflection)으로 이어지는 ReAct 자율 에이전트 아키텍처와 실전 자동화 파이프라인을 결합한 웹 애플리케이션입니다.\n\n프론트엔드에서는 3가지 실전 프리셋(React 자율 개발·Nginx 보안 로그 분석·시장 조사)과 커스텀 목표를 실행해 실시간 로그 및 결과 아티팩트를 확인할 수 있으며, 백엔드에서는 Python FastAPI와 Google Gemini API·Vercel Cron(매일 08:00 KST)을 연동해 컴활 1급 실기 문제를 구조화 JSON으로 생성하고 SMTP/Resend로 이메일 자동 발송까지 수행합니다.',
+      '단순 일회성 질의응답을 넘어 목표 수립부터 도구 실행, 자가 검증(Self-Reflection)으로 이어지는 ReAct 자율 에이전트와 실전 자동화 도구를 결합한 웹 애플리케이션입니다.\n\n프론트엔드에서는 3가지 실전 프리셋(React 자율 개발·Nginx 보안 로그 분석·시장 조사)과 커스텀 목표를 실행해 실시간 로그·아티팩트를 확인할 수 있으며, 새롭게 추가된 피클 스타일 상품 가격 비교 챗봇(ShoppingPriceBot)은 Gemini와 Google Search 그라운딩을 결합해 쿠팡·네이버쇼핑·11번가·G마켓·공식몰의 최신 가격·배송비·카드 혜택을 실시간 비교하고 예산·조건 필터 및 검증된 출처 링크를 제공합니다. 백엔드에서는 Python FastAPI와 Vercel Cron(매일 08:00 KST)을 연동해 컴활 1급 실기 문제 생성·AI 채점 및 이메일 자동 발송까지 수행합니다.',
     architectureHighlights: [
+      'Google Search 그라운딩 기반 실시간 상품 가격 비교(POST /api/shopping/compare): 주요 쇼핑몰 최저가·배송비·카드 혜택을 구조화 비교하고 예산/우선 기준 필터·후속 대화·groundingChunks 출처 URL(http/https) 검증 제공',
       '5단계 ReAct 인지 루프(Planning → Thought → Action → Observation → Reflection) 시뮬레이터 및 실행 결과 아티팩트 실시간 프리뷰 구현',
-      'Python 3.11 + FastAPI Vercel Serverless(api/index.py → backend/main.py) 구축 및 Gemini API 구조화 JSON 출력을 통한 일일 시험문제 자동 생성(/api/comhwal/generate)',
-      'Vercel Cron(0 23 * * * UTC) + CRON_SECRET Bearer 검증 기반 매일 08:00 KST SMTP/Resend 이메일 자동 발송 & 무키(Zero-Key) 데모 폴백 지원',
+      'Python 3.11 + FastAPI 모듈형 Serverless(backend/routers, Pydantic v2) 구축: 컴활 1급 문제 생성·AI 채점(/api/comhwal/grade) 및 매일 08:00 KST Vercel Cron(CRON_SECRET 검증) 자동 메일 발송',
     ],
     logObservabilityUsed: [
+      'Google Search Grounding & URL Sanitizer',
       'ReAct Cognitive Phase Logger',
-      'FastAPI /api/health & Cron Trigger Trace',
-      'Structured JSON Schema Output',
+      'FastAPI Pydantic v2 Schema Validation',
     ],
     keyOutcome:
-      'React ReAct 루프 시뮬레이터 + Python FastAPI + Vercel Cron 일일 자동 이메일 브리핑 풀스택 구축 및 Vercel 라이브 배포',
-    techStack: ['React 19', 'TypeScript', 'Python FastAPI', 'Gemini API', 'Vercel Cron', 'Tailwind CSS v4'],
+      'ReAct 시뮬레이터 + Google Search 그라운딩 실시간 쇼핑 가격 비교 + Python FastAPI·Vercel Cron 일일 브리핑 풀스택 구축 및 배포',
+    techStack: [
+      'React 19',
+      'TypeScript',
+      'Python FastAPI',
+      'Gemini API',
+      'Google Search Grounding',
+      'Vercel Cron',
+    ],
     githubUrl: 'https://github.com/cosohotmas/AETHER-AI-AGENT',
     demoUrl: 'https://aether-ai-agent-eta.vercel.app/',
     coverImage: '/assets/aistudio/aether_preview_hero.jpg',
@@ -343,7 +350,7 @@ export const PROJECTS: ProjectItem[] = [
         url: '/assets/aistudio/aether_preview_hero.jpg',
         label: '01. AETHER 히어로 · 런타임 모니터',
         caption:
-          'AETHER 자율 AI 에이전트 메인 쇼케이스 및 ReAct Reasoning Engine · 외부 연동 상태·수렴 속도를 시각화한 런타임 모니터 화면입니다.',
+          'AETHER 자율 AI 에이전트 메인 쇼케이스 및 ReAct Reasoning Engine · Google Search 그라운딩 · 자동 브리핑 파이프라인을 연결하는 진입 화면입니다.',
       },
       {
         url: '/assets/aistudio/aether_preview_simulator.jpg',
@@ -827,7 +834,7 @@ export const ARSENAL_TOOLS: ArsenalTool[] = [
     name: 'Gemini / LLM / RAG Pipeline',
     focus: 'Grounded Generation',
     summary: 'Gemini API 기반 문서·규정 청킹, 지식 그래프 연동 및 유사도 게이트 기반 근거 답변 생성',
-    appliedIn: ['집밖은여행 (Jibak-eun Travel)', 'CLIP Fashion Search', 'RAG Guardrail Architecture'],
+    appliedIn: ['집밖은여행 (Jibak-eun Travel)', 'AETHER AI Agent', 'CLIP Fashion Search'],
     capabilityNote: '공식 약관·문서 원문 출처와 임계치 게이트를 결합해 환각(Hallucination)을 구조적으로 줄입니다.',
     proficiency: 92,
   },
