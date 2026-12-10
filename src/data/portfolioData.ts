@@ -316,26 +316,27 @@ export const PROJECTS: ProjectItem[] = [
     title: 'AETHER AI Agent — ReAct 자율 에이전트 · Google Search 가격 비교 & 일일 브리핑',
     shortTitle: 'AETHER AI Agent',
     subtitle:
-      '5단계 ReAct 자율 루프 시뮬레이터, Google Search 그라운딩 기반 실시간 상품 가격 비교 챗봇(ShoppingPriceBot), Python FastAPI + Vercel Cron 기반 일일 실기 문제 브리핑을 결합한 풀스택 AI 에이전트 플랫폼.',
-    role: 'AI 에이전트 설계 · Python FastAPI 백엔드 · 배포',
+      '라이트 테마 기본 UI 및 다크모드 전환이 적용된 5단계 ReAct 자율 루프 시뮬레이터, Google Search 그라운딩 실시간 상품 가격 비교 챗봇(ShoppingPriceBot), Python FastAPI + Vercel Cron 기반 일일 실기 브리핑 풀스택 AI 에이전트 플랫폼.',
+    role: 'AI 에이전트 설계 · UI/UX 라이트 테마 개편 · FastAPI 백엔드',
     period: '2026 프로젝트',
     summary:
-      '단순 일회성 질의응답을 넘어 목표 수립부터 도구 실행, 자가 검증(Self-Reflection)으로 이어지는 ReAct 자율 에이전트와 실전 자동화 도구를 결합한 웹 애플리케이션입니다.\n\n프론트엔드에서는 3가지 실전 프리셋(React 자율 개발·Nginx 보안 로그 분석·시장 조사)과 커스텀 목표를 실행해 실시간 로그·아티팩트를 확인할 수 있으며, 새롭게 추가된 피클 스타일 상품 가격 비교 챗봇(ShoppingPriceBot)은 Gemini와 Google Search 그라운딩을 결합해 쿠팡·네이버쇼핑·11번가·G마켓·공식몰의 최신 가격·배송비·카드 혜택을 실시간 비교하고 예산·조건 필터 및 검증된 출처 링크를 제공합니다. 백엔드에서는 Python FastAPI와 Vercel Cron(매일 08:00 KST)을 연동해 컴활 1급 실기 문제 생성·AI 채점 및 이메일 자동 발송까지 수행합니다.',
+      '단순 일회성 질의응답을 넘어 목표 수립부터 도구 실행, 자가 검증(Self-Reflection)으로 이어지는 ReAct 자율 에이전트와 실전 자동화 도구를 결합한 웹 애플리케이션입니다.\n\n가독성과 정보 탐색 효율을 높이기 위해 라이트 테마 기본 디자인(`slate-50`·`white` 글래스 헤더)과 `localStorage` 기반 라이트/다크 모드 전환(`@custom-variant dark`)으로 UI를 전면 개편했습니다. 3가지 ReAct 프리셋 시뮬레이터와 함께 Google Search 그라운딩 기반 피클 스타일 상품 가격 비교 챗봇(ShoppingPriceBot), Python FastAPI + Vercel Cron(매일 08:00 KST) 컴활 1급 일일 브리핑·AI 채점 파이프라인을 통합 제공합니다.',
     architectureHighlights: [
-      'Google Search 그라운딩 기반 실시간 상품 가격 비교(POST /api/shopping/compare): 주요 쇼핑몰 최저가·배송비·카드 혜택을 구조화 비교하고 예산/우선 기준 필터·후속 대화·groundingChunks 출처 URL(http/https) 검증 제공',
-      '5단계 ReAct 인지 루프(Planning → Thought → Action → Observation → Reflection) 시뮬레이터 및 실행 결과 아티팩트 실시간 프리뷰 구현',
-      'Python 3.11 + FastAPI 모듈형 Serverless(backend/routers, Pydantic v2) 구축: 컴활 1급 문제 생성·AI 채점(/api/comhwal/grade) 및 매일 08:00 KST Vercel Cron(CRON_SECRET 검증) 자동 메일 발송',
+      '라이트 테마 기본 디자인 및 실시간 라이트/다크 모드 전환(Tailwind v4 @custom-variant dark + localStorage) 적용, 5개 핵심 섹션 스티키 내비게이션으로 UI/UX 전면 개편',
+      'Google Search 그라운딩 기반 실시간 상품 가격 비교(POST /api/shopping/compare): 주요 쇼핑몰 최저가·배송비·카드 혜택을 비교하고 예산/우선 기준 필터·후속 대화·groundingChunks 출처 URL 검증 제공',
+      'Python 3.11 + FastAPI 모듈형 Serverless(backend/routers, Pydantic v2) 구축: Gemini 429 레이트 리밋 자동 재시도·모델 폴백(gemini-4-hydrogen → gemini-3.5-flash-lite), 컴활 1급 생성·AI 채점 및 매일 08:00 KST Vercel Cron 자동 발송',
     ],
     logObservabilityUsed: [
       'Google Search Grounding & URL Sanitizer',
+      'Gemini 429 Retry & Model Fallback',
       'ReAct Cognitive Phase Logger',
-      'FastAPI Pydantic v2 Schema Validation',
     ],
     keyOutcome:
-      'ReAct 시뮬레이터 + Google Search 그라운딩 실시간 쇼핑 가격 비교 + Python FastAPI·Vercel Cron 일일 브리핑 풀스택 구축 및 배포',
+      '라이트/다크 듀얼 테마 UI 개편 + ReAct 시뮬레이터 + Google Search 쇼핑 가격 비교 + FastAPI·Vercel Cron 일일 브리핑 배포',
     techStack: [
       'React 19',
       'TypeScript',
+      'Tailwind CSS v4',
       'Python FastAPI',
       'Gemini API',
       'Google Search Grounding',
@@ -343,20 +344,26 @@ export const PROJECTS: ProjectItem[] = [
     ],
     githubUrl: 'https://github.com/cosohotmas/AETHER-AI-AGENT',
     demoUrl: 'https://aether-ai-agent-eta.vercel.app/',
-    coverImage: '/assets/aistudio/aether_preview_hero.jpg',
-    coverAlt: 'AETHER 자율 AI 에이전트 쇼케이스 및 런타임 모니터 화면',
+    coverImage: '/assets/aistudio/aether_light_hero.jpg',
+    coverAlt: 'AETHER 자율 AI 에이전트 라이트 테마 메인 히어로 및 다크모드 전환 화면',
     gallery: [
       {
-        url: '/assets/aistudio/aether_preview_hero.jpg',
-        label: '01. AETHER 히어로 · 런타임 모니터',
+        url: '/assets/aistudio/aether_light_hero.jpg',
+        label: '01. 라이트 테마 히어로 · 런타임 모니터',
         caption:
-          'AETHER 자율 AI 에이전트 메인 쇼케이스 및 ReAct Reasoning Engine · Google Search 그라운딩 · 자동 브리핑 파이프라인을 연결하는 진입 화면입니다.',
+          '라이트 테마(`slate-50`) 기본 디자인과 상단 다크모드 전환 토글, 5개 섹션 내비게이션, ReAct Engine 런타임 모니터를 배치한 메인 화면입니다.',
       },
       {
-        url: '/assets/aistudio/aether_preview_simulator.jpg',
-        label: '02. ReAct 루프 시뮬레이터 · 채팅 샌드박스',
+        url: '/assets/aistudio/aether_light_shopping.jpg',
+        label: '02. 피클 스타일 상품 가격 비교 챗봇',
         caption:
-          '시나리오 프리셋·커스텀 목표 기반 5단계 ReAct 인지 상태 추적, 실시간 런타임 로거 및 서버사이드 Gemini API 대화 샌드박스 화면입니다.',
+          '희망 예산 상한·우선 비교 기준(무료/빠른배송·공식인증·카드혜택) 필터와 Google Search 그라운딩을 결합한 실시간 쇼핑 가격 비교 어시스턴트 UI입니다.',
+      },
+      {
+        url: '/assets/aistudio/aether_light_simulator.jpg',
+        label: '03. ReAct 루프 시뮬레이터 (라이트 UI)',
+        caption:
+          '시나리오 프리셋·커스텀 목표 기반 5단계 ReAct 인지 상태 추적과 실시간 런타임 로거 스트림을 제공하는 라이트 테마 시뮬레이터 화면입니다.',
       },
     ],
     featured: true,
@@ -492,6 +499,59 @@ export const PROJECTS: ProjectItem[] = [
     featured: true,
   },
   {
+    id: 'project-movie-quotes-audio',
+    category: 'ai',
+    categoryLabel: 'AI TTS · NLP · 미디어 생성',
+    title: '영화 명대사 오디오/영상 생성기 — 다국어 TTS · 자막 MP4 자동 제작 플랫폼',
+    shortTitle: '영화 명대사 오디오/영상 생성기',
+    subtitle:
+      '영화 리뷰에서 kiwipiepy 형태소·감정 키워드 분석으로 명대사를 추출하거나 TMDB 포스터 기반 30대 명대사 라이브러리에서 선택해 edge-tts 다국어 음성·deep-translator 영어 자막·MoviePy MP4 영상까지 즉시 합성하는 Streamlit 웹앱',
+    role: 'NLP 파이프라인 · TTS/MP4 미디어 생성 · Streamlit 배포',
+    period: '2026 프로젝트',
+    summary:
+      '기존 로컬 LLM + 무거운 TTS 구조의 모델 로딩 지연(수 분)과 메모리 병목(6~13GB)을 해결하기 위해 kiwipiepy 형태소·감정 키워드 기반 추출과 클라우드 edge-tts 조합으로 전환해 1~3초 내 음성을 생성하고 메모리 사용량을 200MB 이하로 경량화한 서비스입니다.\n\n해외·한국 영화 30선 TMDB 포스터 명대사 쇼핑몰과 리뷰 입력 기반 명대사 추출 탭을 제공하며, 4개국 언어(한·영·일·중) 자동 감지 및 남녀 10종 보이스, 3종 배경 스타일·사용자 배경 업로드, 영어 자막 오버레이가 포함된 MP4 영상 합성을 Streamlit에서 바로 실행·다운로드할 수 있습니다.',
+    architectureHighlights: [
+      '로컬 LLM(phi-2) 추론 병목을 kiwipiepy 형태소 분석 + 감정 키워드 스코어링 + edge-tts로 교체해 로딩 0초·음성 생성 1~3초·메모리 200MB 이하 경량화 달성',
+      'TMDB API 24시간 캐싱(`@st.cache_data`) 기반 30종 영화 포스터 카드 라이브러리 및 리뷰 텍스트 다국어(ko/en/ja/zh) 자동 감지·목소리 자동 매칭 구현',
+      'Pillow 자막 카드 렌더링 + deep-translator 영어 번역 + MoviePy(`ImageClip` + `AudioFileClip`) MP4 영상 합성 및 브라우저 즉시 재생·다운로드 제공',
+    ],
+    logObservabilityUsed: [
+      'TMDB Poster Cache (24h TTL)',
+      'Kiwi Resource Singleton (@st.cache_resource)',
+      'Edge-TTS Latency & Audio/MP4 Pipeline',
+    ],
+    keyOutcome:
+      '무거운 로컬 모델 대비 200MB 이하 초경량 아키텍처로 1~3초 다국어 음성·자막 MP4 생성 웹앱 구축 및 Streamlit Cloud 배포',
+    techStack: [
+      'Python',
+      'Streamlit',
+      'edge-tts',
+      'kiwipiepy',
+      'MoviePy',
+      'deep-translator',
+      'TMDB API',
+    ],
+    githubUrl: 'https://github.com/cosohotmas/movie-quotes-audio',
+    demoUrl: 'https://movie-quotes-audio.streamlit.app/',
+    coverImage: '/assets/aistudio/movie_quotes_audio_live.jpg',
+    coverAlt: '영화 명대사 오디오/영상 생성기 Streamlit 라이브 화면',
+    gallery: [
+      {
+        url: '/assets/aistudio/movie_quotes_audio_live.jpg',
+        label: '01. 명대사 쇼핑몰 · 목소리/영상 설정',
+        caption:
+          'TMDB 포스터와 함께 총 30개의 해외·한국 영화 명대사를 카테고리·검색으로 탐색하고, 10종 다국어 목소리·배경 스타일·MP4/영어 자막 옵션을 설정하는 화면입니다.',
+      },
+      {
+        url: '/assets/aistudio/movie_quotes_audio_tab2.jpg',
+        label: '02. 리뷰 입력 → 명대사 추출 · MP4 생성',
+        caption:
+          '한/영/일/중 영화 리뷰를 입력하면 kiwipiepy 형태소·감정 키워드 분석으로 핵심 명대사를 추출해 edge-tts 오디오 및 MoviePy MP4 영상을 생성합니다.',
+      },
+    ],
+    featured: true,
+  },
+  {
     id: 'project-moon-knight',
     category: 'archive',
     categoryLabel: '아카이브 게임 · HTML5 Canvas',
@@ -602,22 +662,37 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Seq2Seq 번역기 & 한국어 영화 리뷰 감성 분석',
     shortTitle: 'NLP & Sentiment Suite',
     subtitle:
-      '시퀀스-투-시퀀스 신경망 번역 모델과 대용량 한국어 텍스트 전처리 기반 감성 분류 파이프라인',
-    role: 'AI / NLP 개발',
+      'KoNLPy(Okt) 형태소 분석·정규표현식 전처리·WordCloud/BarPlot 인터랙티브 분석기(Streamlit 라이브)와 Seq2Seq 신경망 번역 모델을 결합한 한국어 NLP 파이프라인',
+    role: 'AI / NLP 개발 · Streamlit 배포',
     period: '2026 프로젝트',
     summary:
-      '자연어 토큰화, 불용어 정제, 시퀀스 패딩부터 Seq2Seq 인코더-디코더 학습 및 한국어 영화 리뷰 감성 분석까지 NLP 핵심 원리를 직접 구현하고 검증했습니다.',
+      '자연어 토큰화, 불용어 정제, 시퀀스 패딩부터 Seq2Seq 인코더-디코더 학습 및 한국어 영화 리뷰 텍스트 분석까지 NLP 핵심 파이프라인을 구현했습니다.\n\n라이브 Streamlit 웹앱(한국어 영화 리뷰 분석기)에서는 TXT 리뷰 파일을 업로드하면 정규표현식 한글 정제 및 KoNLPy(Okt) 형태소·품사 필터링, 사용자 지정 불용어 제거, 상위 N개 단어·최소 길이·최소 빈도 슬라이더 조정을 거쳐 BarPlot·WordCloud 시각화와 상위 단어 CSV·PNG 다운로드를 즉시 제공합니다.',
     architectureHighlights: [
-      '한국어 형태소 기반 텍스트 정제 및 어휘 사전(Vocabulary) 구축 파이프라인',
-      'Seq2Seq 인코더-디코더 구조 학습 및 문장 길이별 번역 품질 평가',
-      'Pandas · Seaborn 기반 데이터 분포 탐색 및 불균형 클래스 전처리 적용',
+      '정규표현식 한글 정제 → KoNLPy(Okt) 형태소 분석·품사 필터링 → 사용자 정의 불용어(쉼표 구분) 제거 및 빈도 집계 파이프라인 구현',
+      'Streamlit 인터랙티브 대시보드(상위 N개·최소 단어 길이·최소 빈도 파라미터 조절) 및 Matplotlib BarPlot · WordCloud 시각화 · CSV/PNG 결과 다운로드 지원',
+      'Seq2Seq 인코더-디코더 신경망 번역 모델 학습 및 Pandas·Seaborn 기반 대용량 리뷰 데이터 분포 탐색 적용',
     ],
-    logObservabilityUsed: ['Token Distribution Stats', 'Validation Loss Curves'],
-    keyOutcome: '한국어 텍스트 전처리부터 시퀀스 모델링까지 NLP 엔드투엔드 파이프라인 구축',
-    techStack: ['Python', 'PyTorch', 'Seq2Seq', 'NLP', 'Pandas', 'Seaborn'],
+    logObservabilityUsed: ['KoNLPy Okt Token Frequency Stats', 'BarPlot & WordCloud Export', 'Validation Loss Curves'],
+    keyOutcome: '한국어 텍스트 전처리·형태소 분석·시각화 Streamlit 웹앱 라이브 배포 및 Seq2Seq NLP 파이프라인 구축',
+    techStack: ['Python', 'Streamlit', 'KoNLPy (Okt)', 'PyTorch', 'Seq2Seq', 'WordCloud', 'Pandas'],
     githubUrl: 'https://github.com/cosohotmas/korean-movie-review-analysis',
-    coverImage: '/src/assets/images/hero_developer_workspace_1795666502914.jpg',
-    coverAlt: '자연어 처리 및 감성 분석 파이프라인',
+    demoUrl: 'https://korean-movie-review-analysis.streamlit.app/',
+    coverImage: '/assets/aistudio/korean_movie_review_live.jpg',
+    coverAlt: '한국어 영화 리뷰 분석기 Streamlit 라이브 서비스 화면',
+    gallery: [
+      {
+        url: '/assets/aistudio/korean_movie_review_live.jpg',
+        label: '01. 한국어 영화 리뷰 분석기 (Streamlit 라이브)',
+        caption:
+          'TXT 리뷰 업로드, 상위 N개 단어·최소 단어 길이·최소 빈도 슬라이더 및 불용어 커스텀 입력을 지원하는 Streamlit 웹 인터페이스입니다.',
+      },
+      {
+        url: '/assets/aistudio/korean_movie_review_result.jpg',
+        label: '02. KoNLPy 형태소 분석 완료 · 상위 단어 테이블',
+        caption:
+          '리뷰 텍스트 파일 업로드 후 KoNLPy(Okt) 형태소 분석과 불용어 필터링이 완료되어 상위 빈도 단어 목록 및 CSV/PNG 다운로드로 이어지는 실행 화면입니다.',
+      },
+    ],
   },
   {
     id: 'project-kwater-drone',
