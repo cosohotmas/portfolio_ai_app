@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Code2, Play, RotateCcw } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { LOG_PRESETS, LogPreset, POSTMORTEMS } from '../data/portfolioData';
 
 interface CustomAnalysisResult {
@@ -124,141 +125,189 @@ export default function PostmortemSection() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Case Selector List */}
-            <div className="lg:col-span-5 divide-y divide-zinc-200 dark:divide-white/10 border-t border-b border-zinc-200 dark:border-white/10">
-              {POSTMORTEMS.map((item) => {
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+            {/* Case Selector Floating Card List */}
+            <div className="lg:col-span-5 space-y-3">
+              {POSTMORTEMS.map((item, idx) => {
                 const isActive = item.id === activeCase.id;
                 return (
-                  <button
+                  <motion.button
                     key={item.id}
                     type="button"
                     onClick={() => {
                       setSelectedCaseId(item.id);
                       setCodeTab('after');
                     }}
-                    className={`w-full text-left py-5 px-4 transition-colors duration-150 cursor-pointer flex flex-col gap-1.5 ${
+                    initial={{ opacity: 0, x: -12 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.35, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
+                    whileHover={{ x: 4 }}
+                    className={`relative w-full text-left rounded-2xl border p-4 sm:p-5 transition-all duration-200 cursor-pointer flex flex-col gap-2 overflow-hidden ${
                       isActive
-                        ? 'bg-zinc-100/90 dark:bg-white/[0.05]'
-                        : 'hover:bg-zinc-50 dark:hover:bg-white/[0.02]'
+                        ? 'border-[#0E7490] bg-gradient-to-br from-white via-[#F0FDFA]/60 to-[#ECFEFF]/85 shadow-[0_10px_28px_-14px_rgba(14,116,144,0.3)] dark:border-[#22D3EE] dark:from-[#161B24] dark:to-[#121822] dark:shadow-[0_10px_28px_-14px_rgba(34,211,238,0.28)]'
+                        : 'border-zinc-200/90 bg-white shadow-[0_2px_8px_-4px_rgba(9,9,11,0.06)] hover:border-[#0E7490]/40 hover:shadow-[0_10px_22px_-14px_rgba(9,9,11,0.14)] dark:border-white/10 dark:bg-[#141418] dark:hover:border-[#22D3EE]/35'
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-2 text-xs">
+                    {isActive && (
+                      <motion.div
+                        layoutId="activeCaseLeftRail"
+                        className="absolute top-0 bottom-0 left-0 w-1 bg-gradient-to-b from-[#0E7490] to-[#22D3EE]"
+                        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      />
+                    )}
+                    <div className="flex items-center justify-between gap-2 text-[11px] font-mono-tabular">
                       <span
-                        className={`font-mono-tabular font-semibold ${
+                        className={`font-semibold truncate ${
                           isActive
-                            ? 'text-[#0891B2] dark:text-[#22D3EE]'
+                            ? 'text-[#0E7490] dark:text-[#22D3EE]'
                             : 'text-zinc-500 dark:text-zinc-400'
                         }`}
                       >
                         {item.index} · {item.category}
                       </span>
-                      <span className="font-mono-tabular text-zinc-500 dark:text-zinc-400">
-                        {item.metricsAfter}
-                      </span>
                     </div>
-                    <h3 className="text-sm sm:text-base font-bold text-zinc-950 dark:text-zinc-100">
+                    <h3 className="text-sm sm:text-[15px] font-bold text-zinc-950 dark:text-zinc-100 leading-snug break-keep">
                       {item.title}
                     </h3>
-                  </button>
+                    <p className="font-mono-tabular text-[11px] font-medium text-[#0E7490] dark:text-[#22D3EE]">
+                      → {item.metricsAfter}
+                    </p>
+                  </motion.button>
                 );
               })}
             </div>
 
             {/* Active Case Detail & Before/After Code */}
-            <div className="lg:col-span-7 rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#141418] p-6 sm:p-8 space-y-6">
-              <div className="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-zinc-200 dark:border-white/10">
-                <div className="space-y-1">
-                  <p className="text-xs font-mono-tabular text-[#0891B2] dark:text-[#22D3EE]">
-                    {activeCase.index} · {activeCase.category}
-                  </p>
-                  <h3 className="text-lg sm:text-xl font-bold text-zinc-950 dark:text-zinc-50">
-                    {activeCase.title}
-                  </h3>
-                </div>
-                <div className="text-left sm:text-right space-y-0.5">
-                  <p className="font-mono-tabular text-xs text-zinc-500 dark:text-zinc-400 line-through">
-                    Before: {activeCase.metricsBefore}
-                  </p>
-                  <p className="font-mono-tabular text-sm font-bold text-[#0891B2] dark:text-[#22D3EE]">
-                    After: {activeCase.metricsAfter}
-                  </p>
-                </div>
-              </div>
+            <div className="lg:col-span-7 rounded-2xl border border-zinc-200/90 dark:border-white/10 bg-white dark:bg-[#141418] p-6 sm:p-8 shadow-[0_8px_30px_-14px_rgba(9,9,11,0.1)] overflow-hidden">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeCase.id}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                  className="space-y-6"
+                >
+                  <div className="space-y-4 pb-5 border-b border-zinc-200 dark:border-white/10">
+                    <div className="space-y-1.5">
+                      <p className="text-xs font-mono-tabular font-semibold text-[#0E7490] dark:text-[#22D3EE]">
+                        {activeCase.index} · {activeCase.category}
+                      </p>
+                      <h3 className="text-lg sm:text-xl font-bold text-zinc-950 dark:text-zinc-50 break-keep">
+                        {activeCase.title}
+                      </h3>
+                    </div>
 
-              <dl className="grid grid-cols-1 sm:grid-cols-2 gap-5 text-sm">
-                <div className="space-y-1">
-                  <dt className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">
-                    현상 (Symptom)
-                  </dt>
-                  <dd className="text-zinc-800 dark:text-zinc-200 leading-relaxed">
-                    {activeCase.symptom}
-                  </dd>
-                </div>
-                <div className="space-y-1">
-                  <dt className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">
-                    포착한 로그 단서 (Log Clue)
-                  </dt>
-                  <dd className="text-zinc-800 dark:text-zinc-200 leading-relaxed font-mono-tabular text-xs">
-                    {activeCase.logClue}
-                  </dd>
-                </div>
-                <div className="space-y-1">
-                  <dt className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">
-                    근본 원인 (Root Cause)
-                  </dt>
-                  <dd className="text-zinc-800 dark:text-zinc-200 leading-relaxed">
-                    {activeCase.rootCause}
-                  </dd>
-                </div>
-                <div className="space-y-1">
-                  <dt className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">
-                    개선 성과 (Impact)
-                  </dt>
-                  <dd className="text-zinc-900 dark:text-zinc-100 font-medium leading-relaxed">
-                    {activeCase.impact}
-                  </dd>
-                </div>
-              </dl>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div className="rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-white/[0.03] px-3.5 py-2.5 space-y-0.5">
+                        <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                          Before
+                        </span>
+                        <p className="text-xs font-medium text-zinc-600 dark:text-zinc-400 line-through break-keep">
+                          {activeCase.metricsBefore}
+                        </p>
+                      </div>
+                      <div className="rounded-xl border border-[#0E7490]/25 dark:border-[#22D3EE]/30 bg-[#ECFEFF]/70 dark:bg-[#22D3EE]/[0.08] px-3.5 py-2.5 space-y-0.5">
+                        <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-wider text-[#0E7490] dark:text-[#22D3EE]">
+                          After
+                        </span>
+                        <p className="text-xs font-bold text-zinc-950 dark:text-zinc-100 break-keep">
+                          {activeCase.metricsAfter}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
 
-              {/* Code Diff Viewer */}
-              <div className="rounded-xl border border-zinc-200 dark:border-white/10 overflow-hidden bg-[#111114] text-zinc-100">
-                <div className="px-4 py-2.5 border-b border-white/10 flex flex-wrap items-center justify-between gap-3 bg-white/[0.03]">
-                  <div className="flex items-center gap-2 text-xs font-mono-tabular text-zinc-400">
-                    <Code2 className="w-3.5 h-3.5 text-[#22D3EE]" />
-                    <span>{activeCase.filename}</span>
+                  <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                    <div className="rounded-xl border border-zinc-200/80 dark:border-white/10 bg-zinc-50/70 dark:bg-white/[0.02] p-4 space-y-1.5">
+                      <dt className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">
+                        현상 (Symptom)
+                      </dt>
+                      <dd className="text-xs sm:text-[13px] text-zinc-800 dark:text-zinc-200 leading-relaxed break-keep">
+                        {activeCase.symptom}
+                      </dd>
+                    </div>
+                    <div className="rounded-xl border border-zinc-200/80 dark:border-white/10 bg-zinc-50/70 dark:bg-white/[0.02] p-4 space-y-1.5">
+                      <dt className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">
+                        포착한 로그 단서 (Log Clue)
+                      </dt>
+                      <dd className="text-zinc-800 dark:text-zinc-200 leading-relaxed font-mono-tabular text-xs break-keep">
+                        {activeCase.logClue}
+                      </dd>
+                    </div>
+                    <div className="rounded-xl border border-zinc-200/80 dark:border-white/10 bg-zinc-50/70 dark:bg-white/[0.02] p-4 space-y-1.5">
+                      <dt className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">
+                        근본 원인 (Root Cause)
+                      </dt>
+                      <dd className="text-xs sm:text-[13px] text-zinc-800 dark:text-zinc-200 leading-relaxed break-keep">
+                        {activeCase.rootCause}
+                      </dd>
+                    </div>
+                    <div className="rounded-xl border border-[#0E7490]/20 dark:border-[#22D3EE]/25 bg-[#F0FDFA]/50 dark:bg-[#22D3EE]/[0.05] p-4 space-y-1.5">
+                      <dt className="text-xs font-semibold text-[#0E7490] dark:text-[#22D3EE]">
+                        개선 성과 (Impact)
+                      </dt>
+                      <dd className="text-xs sm:text-[13px] text-zinc-900 dark:text-zinc-100 font-semibold leading-relaxed break-keep">
+                        {activeCase.impact}
+                      </dd>
+                    </div>
+                  </dl>
+
+                  {/* Code Diff Viewer */}
+                  <div className="rounded-xl border border-zinc-200 dark:border-white/10 overflow-hidden bg-[#111114] text-zinc-100 shadow-sm">
+                    <div className="px-4 py-2.5 border-b border-white/10 flex flex-wrap items-center justify-between gap-3 bg-white/[0.03]">
+                      <div className="flex items-center gap-2 text-xs font-mono-tabular text-zinc-400">
+                        <Code2 className="w-3.5 h-3.5 text-[#22D3EE]" />
+                        <span>{activeCase.filename}</span>
+                      </div>
+                      <div className="relative flex items-center gap-1 p-0.5 rounded-lg bg-black/40 border border-white/10">
+                        <button
+                          type="button"
+                          onClick={() => setCodeTab('before')}
+                          className={`relative z-10 px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                            codeTab === 'before'
+                              ? 'text-white'
+                              : 'text-zinc-400 hover:text-white'
+                          }`}
+                        >
+                          {codeTab === 'before' && (
+                            <motion.span
+                              layoutId="codeDiffActiveTab"
+                              className="absolute inset-0 -z-10 rounded-md bg-zinc-700"
+                              transition={{ type: 'spring', stiffness: 450, damping: 32 }}
+                            />
+                          )}
+                          Before (원인)
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setCodeTab('after')}
+                          className={`relative z-10 px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                            codeTab === 'after'
+                              ? 'text-[#09090B] font-semibold'
+                              : 'text-zinc-400 hover:text-white'
+                          }`}
+                        >
+                          {codeTab === 'after' && (
+                            <motion.span
+                              layoutId="codeDiffActiveTab"
+                              className="absolute inset-0 -z-10 rounded-md bg-[#22D3EE]"
+                              transition={{ type: 'spring', stiffness: 450, damping: 32 }}
+                            />
+                          )}
+                          After (해결)
+                        </button>
+                      </div>
+                    </div>
+                    <pre className="p-4 text-xs leading-relaxed font-mono-tabular overflow-x-auto text-zinc-200">
+                      <code>
+                        {codeTab === 'after' ? activeCase.afterCode : activeCase.beforeCode}
+                      </code>
+                    </pre>
                   </div>
-                  <div className="flex items-center gap-1 p-0.5 rounded-lg bg-black/40 border border-white/10">
-                    <button
-                      type="button"
-                      onClick={() => setCodeTab('before')}
-                      className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                        codeTab === 'before'
-                          ? 'bg-zinc-700 text-white'
-                          : 'text-zinc-400 hover:text-white'
-                      }`}
-                    >
-                      Before (원인)
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setCodeTab('after')}
-                      className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                        codeTab === 'after'
-                          ? 'bg-[#22D3EE] text-[#09090B] font-semibold'
-                          : 'text-zinc-400 hover:text-white'
-                      }`}
-                    >
-                      After (해결)
-                    </button>
-                  </div>
-                </div>
-                <pre className="p-4 text-xs leading-relaxed font-mono-tabular overflow-x-auto text-zinc-200">
-                  <code>
-                    {codeTab === 'after' ? activeCase.afterCode : activeCase.beforeCode}
-                  </code>
-                </pre>
-              </div>
+                </motion.div>
+              </AnimatePresence>
             </div>
           </div>
         </div>

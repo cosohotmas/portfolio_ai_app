@@ -9,7 +9,7 @@ import SkillsAndContactSection from './components/SkillsAndContactSection';
 import Footer from './components/Footer';
 
 export default function App() {
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  const [theme, setTheme] = useState<'dark' | 'light'>('light');
 
   useEffect(() => {
     const root = document.documentElement;
@@ -17,6 +17,10 @@ export default function App() {
       root.classList.add('dark');
     } else {
       root.classList.remove('dark');
+    }
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', theme === 'dark' ? '#09090B' : '#F8F8FA');
     }
   }, [theme]);
 

@@ -569,6 +569,50 @@ export default function ProjectsSection() {
                 </ul>
               </div>
 
+              {selectedProject.monetizationModel &&
+                selectedProject.monetizationModel.length > 0 && (
+                  <div className="pt-5 border-t border-zinc-200 dark:border-white/10 space-y-3.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <h4 className="text-sm font-bold text-zinc-950 dark:text-zinc-100">
+                        수익모델 & 확장 전략
+                      </h4>
+                      <span className="text-[11px] font-mono-tabular text-[#0891B2] dark:text-[#22D3EE]">
+                        BUSINESS MODEL
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {selectedProject.monetizationModel.map((model, idx) => (
+                        <div
+                          key={idx}
+                          className="p-4 rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-white/[0.03] space-y-2.5"
+                        >
+                          <div className="space-y-1">
+                            <span className="inline-block text-[11px] font-medium text-[#0891B2] dark:text-[#22D3EE]">
+                              {model.badge}
+                            </span>
+                            <h5 className="text-sm font-bold text-zinc-950 dark:text-zinc-100">
+                              {model.title}
+                            </h5>
+                          </div>
+                          <p className="text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+                            {model.summary}
+                          </p>
+                          <ul className="space-y-1.5 text-xs leading-relaxed text-zinc-700 dark:text-zinc-300">
+                            {model.points.map((pt, pIdx) => (
+                              <li key={pIdx} className="flex items-start gap-2">
+                                <span className="text-[#0891B2] dark:text-[#22D3EE] shrink-0">
+                                  ·
+                                </span>
+                                <span>{pt}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
               {selectedProject.logObservabilityUsed.length > 0 && (
                 <div className="pt-4 border-t border-zinc-200 dark:border-white/10 space-y-1.5">
                   <h4 className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">

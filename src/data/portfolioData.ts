@@ -6,6 +6,13 @@ export interface ProjectGalleryItem {
   caption: string;
 }
 
+export interface ProjectMonetizationItem {
+  title: string;
+  badge: string;
+  summary: string;
+  points: string[];
+}
+
 export interface ProjectItem {
   id: string;
   category: ProjectCategory;
@@ -17,6 +24,7 @@ export interface ProjectItem {
   period: string;
   summary: string;
   architectureHighlights: string[];
+  monetizationModel?: ProjectMonetizationItem[];
   logObservabilityUsed: string[];
   keyOutcome: string;
   techStack: string[];
@@ -250,6 +258,97 @@ export const EDUCATION_EXPERIENCE: EducationExperienceItem[] = [
 ];
 
 export const PROJECTS: ProjectItem[] = [
+  {
+    id: 'project-cinemetric',
+    category: 'ai',
+    categoryLabel: '3D VR 스튜디오 · Hybrid RAG · 지식 그래프',
+    title: 'CineMetric — 360° VR 스튜디오 · 지식 그래프 RAG 영화/OTT 큐레이터',
+    shortTitle: 'CineMetric',
+    subtitle:
+      'KOBIS 일별 박스오피스 · Netflix 한국 공식 TOP 10 · TMDB · KMDb · NSMC 감성 데이터를 결합하고, 3D WebGL 360° VR 스튜디오와 Hybrid RAG + Google Search Grounding으로 검증된 작품을 탐색·비교·기록하는 풀스택 미디어 인텔리전스 플랫폼',
+    role: 'AI 아키텍처 · 3D VR 스튜디오 · 풀스택 개발 · 배포',
+    period: '2026 대표 프로젝트',
+    summary:
+      'PC 7면 N각형 LED 볼륨 기반의 360° 버추얼 스튜디오(`PanoramaStudio3D`), 매거진 스크롤 뷰, 모바일 3D 홀로그램 VR(`MobileShell`)까지 멀티 플랫폼 3D UI로 영화·OTT 데이터를 탐색하는 풀스택 AI 서비스입니다.\n\nWebGL 2.5D 크로마키 분리·시선 추적·립싱크가 적용된 AI 큐레이터 ‘세린’이 Gemini TTS 음성으로 1:1 취향 문답과 작품 리뷰 검색을 진행하며, 한국어 바이그램 역색인 + Gemini 임베딩 기반 Hybrid RAG와 지식 그래프 실시간 연결 지도로 근거 출처(KOBIS·TMDB·KMDb·Google Search)와 OTT·극장 예매 전환 경로까지 투명하게 제공합니다. 실시간 외부 실데이터와 내부 파생·추정 지표를 UI에 명확히 분리 표기하며, Firebase Auth/Firestore로 개인 시청 기록장·별점·페르소나를 영구 저장합니다.',
+    architectureHighlights: [
+      '3D 멀티 플랫폼 VR 스튜디오: Three.js 기반 PC 7면 360° VR 스튜디오(풀스크린·스튜디오 뷰·파노라마), 매거진 스크롤, 모바일 3D 홀로그램 포스터 VR 구현',
+      'AI 큐레이터 ‘세린’ & Hybrid RAG: WebGL 2.5D 크로마키·시선 추적·립싱크 아바타 + Gemini TTS + 한국어 바이그램 역색인·임베딩 하이브리드 검색 및 지식 그래프 연결 지도',
+      '실시간 데이터 동기화 & 시각화: KOBIS 일별 박스오피스, Netflix Tudum 한국 공식 TOP 10, TMDB KR watch/providers, 화제성 vs 실관람 재미 회귀 잔차(+Δ) 산점도 및 6축 레이더',
+      '하이브리드 서버리스 & 보안: 단일 Express 백엔드(`server.ts`)가 로컬 Vite 미들웨어와 Vercel Serverless(`api/index.mjs`)에서 동일 동작하며 Firestore 보안 규칙(`firestore.rules`)으로 소유권·스키마 검증',
+    ],
+    monetizationModel: [
+      {
+        title: '1. 주변 영화관 찾기 + 상권/특별관 제휴',
+        badge: 'KOBIS · 극장 노드 확장',
+        summary:
+          '이미 연동된 KOBIS 일별 박스오피스(현재 상영작)와 지식 그래프의 ‘전국 극장 상영 · 예매’ 노드에 가장 자연스럽게 결합되는 위치 기반 수익 모델입니다.',
+        points: [
+          '내 위치 기반 주변 영화관(CGV·롯데시네마·메가박스·독립예술관) 지도/거리 안내 및 예매 페이지 딥링크 연결',
+          '특별관·영화제 스폰서십: IMAX·4DX·돌비시네마 상영작 및 독립영화관/영화제 기획전 상단 노출 광고',
+          '극장 주변 로컬 제휴: 영화관 3사 자체 제휴의 제약을 넘어 주변 주차장·카페·맛집 예약/쿠폰 제휴로 실질 수익화',
+          '동행자 매칭 + 극장 추천: “오늘 둘이 볼 영화 + 중간 지점 영화관 찾기” 기능으로 바이럴 유입 확보',
+        ],
+      },
+      {
+        title: '2. 원작 도서 · 굿즈 · OTT 어필리에이트',
+        badge: '즉시 적용 가능 (CPS/CPA)',
+        summary:
+          'AdSense 승인 전에도 즉시 수익화를 시작할 수 있으며 기존 영화 탐색·상세 UI 흐름을 해치지 않는 콘텐츠 커머스 제휴 모델입니다.',
+        points: [
+          '원작 도서 / 블루레이 / 공식 굿즈 링크: 작품 상세 모달 내 원작 소설 보기·포토북/굿즈 버튼에 쿠팡 파트너스 · 알라딘 TTB · 교보문고 제휴 링크(CPS) 연결',
+          'OTT 이용권·통신사 결합 제휴: 이미 연동된 TMDB KR watch/providers(티빙·웨이브·쿠팡플레이·디즈니+) 버튼과 제휴 캠페인(CPA) 연결',
+        ],
+      },
+    ],
+    logObservabilityUsed: [
+      'Hybrid RAG Evidence Path & Corpus Stats (/api/rag/stats)',
+      'Live vs Estimated Data Separation Policy',
+      'Vercel Serverless Health & KOBIS/TMDB Sync',
+    ],
+    keyOutcome:
+      'Three.js 360° VR 스튜디오 + AI 큐레이터 ‘세린’ + Hybrid RAG 지식 그래프 + 실시간 박스오피스/OTT 인텔리전스 풀스택 구축 및 Vercel 라이브 배포',
+    techStack: [
+      'React 19',
+      'TypeScript',
+      'Three.js',
+      'Express',
+      'Gemini API',
+      'Hybrid RAG',
+      'Firebase',
+      'Vercel',
+    ],
+    githubUrl: 'https://github.com/cosohotmas/cine-metric',
+    demoUrl: 'https://cine-metric-ruby.vercel.app/',
+    coverImage: '/assets/aistudio/image_fbd018a5.png',
+    coverAlt: 'CineMetric 360° VR 스튜디오 메인 히어로 화면 — 오늘의 명장면 한마디와 KOBIS 실시간 연동',
+    gallery: [
+      {
+        url: '/assets/aistudio/image_fbd018a5.png',
+        label: '01. 360° VR 스튜디오 · 히어로',
+        caption:
+          'PC 360° 버추얼 LED 스튜디오 메인 화면입니다. KOBIS 실시간 동기화 배지, 오늘의 명장면 한마디, AI 추천 · 지식 그래프 RAG · 박스오피스 차트 바로가기를 제공합니다.',
+      },
+      {
+        url: '/assets/aistudio/image_fb3fa373.png',
+        label: '02. AI 큐레이터 ‘세린’ 1:1 문답',
+        caption:
+          'WebGL 2.5D 크로마키 분리·시선 추적·립싱크 아바타 ‘세린’과 Gemini TTS 음성으로 취향 조건별 추천 및 작품 리뷰 문답을 진행하는 화면입니다.',
+      },
+      {
+        url: '/assets/aistudio/image_67ef27ab.png',
+        label: '03. 지식 그래프 RAG 연결 지도',
+        caption:
+          '1. 취향·탐색 의도 → 2. KOBIS·TMDB·KMDb·Google Search 출처 원문 → 3. 검증 작품·근거 노드 → 4. OTT·전국 극장 상영·예매 전환 경로를 실시간 시각화합니다.',
+      },
+      {
+        url: '/assets/aistudio/image_021978c0.png',
+        label: '04. 시청률·화제성 vs 실관람 재미 분포',
+        caption:
+          '대중적 화제성 지수(X) 대비 실관람 재미 지수(Y)를 회귀 잔차(+Δ)와 등고선으로 분석해 기대 초과 수작과 고화제·고만족 명작을 한눈에 탐색하는 산점도 화면입니다.',
+      },
+    ],
+    featured: true,
+  },
   {
     id: 'project-jibak-travel',
     category: 'ai',
@@ -909,7 +1008,7 @@ export const ARSENAL_TOOLS: ArsenalTool[] = [
     name: 'Gemini / LLM / RAG Pipeline',
     focus: 'Grounded Generation',
     summary: 'Gemini API 기반 문서·규정 청킹, 지식 그래프 연동 및 유사도 게이트 기반 근거 답변 생성',
-    appliedIn: ['집밖은여행 (Jibak-eun Travel)', 'AETHER AI Agent', 'CLIP Fashion Search'],
+    appliedIn: ['CineMetric', '집밖은여행 (Jibak-eun Travel)', 'AETHER AI Agent'],
     capabilityNote: '공식 약관·문서 원문 출처와 임계치 게이트를 결합해 환각(Hallucination)을 구조적으로 줄입니다.',
     proficiency: 92,
   },
@@ -942,7 +1041,7 @@ export const ARSENAL_TOOLS: ArsenalTool[] = [
     name: 'React / Next.js / TypeScript',
     focus: 'End-to-End Frontend',
     summary: 'AI 결과를 직관적으로 전달하는 타입 안전 UI, 3분할 체크리스트 및 실시간 오디오 스트리밍 UI',
-    appliedIn: ['집밖은여행 (Jibak-eun Travel)', '밤의 서재 (Bam-Seojae)', 'OpenNadeuli'],
+    appliedIn: ['CineMetric', '집밖은여행 (Jibak-eun Travel)', '밤의 서재 (Bam-Seojae)'],
     capabilityNote: '복잡한 AI 추론 결과와 실시간 스트리밍 상태를 사용자가 즉시 이해하고 조작할 수 있는 화면으로 구현합니다.',
     proficiency: 90,
   },
@@ -975,7 +1074,7 @@ export const ARSENAL_TOOLS: ArsenalTool[] = [
     name: 'Vercel / Streamlit / Docker / Git',
     focus: 'Serverless & Container',
     summary: '서버리스 웹 배포(Vercel), ML 데모 서빙(Streamlit), 컨테이너 기반 일관된 실행 환경',
-    appliedIn: ['집밖은여행 (Jibak-eun Travel)', 'AETHER AI Agent', '밤의 서재 (Bam-Seojae)'],
+    appliedIn: ['CineMetric', '집밖은여행 (Jibak-eun Travel)', 'AETHER AI Agent'],
     capabilityNote: '로컬 실험 코드를 누구나 접속할 수 있는 라이브 서비스로 빠르게 배포하고 운영 로그를 관리합니다.',
     proficiency: 89,
   },
