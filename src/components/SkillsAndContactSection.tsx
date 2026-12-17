@@ -106,14 +106,14 @@ export default function SkillsAndContactSection() {
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-center text-center gap-6 mb-12">
             <div className="max-w-2xl space-y-3 flex flex-col items-center">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#0891B2]/30 bg-[#0891B2]/10 text-[#0891B2] dark:border-[#22D3EE]/35 dark:bg-[#22D3EE]/10 dark:text-[#22D3EE] dark:shadow-[0_0_18px_rgba(34,211,238,0.16)] text-[11px] font-mono-tabular font-semibold tracking-wider">
-                <span>TECHNICAL ARSENAL</span>
-              </div>
+              <p className="text-xs font-medium text-[#0891B2] dark:text-[#22D3EE]">
+                Skills &amp; Stack
+              </p>
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
-                보이지 않는 곳을 다루는 기술 역량
+                다루는 기술과 도구
               </h2>
               <p className="text-sm sm:text-[15px] leading-relaxed text-zinc-600 dark:text-zinc-400">
-                백엔드 아키텍처부터 관찰도구(Observability), 그리고 서버리스/컨테이너 배포까지 체계적인 도구 모음을 갖추고 있습니다.
+                프로젝트를 구현할 때 주로 사용하는 언어, 프레임워크, 배포 환경입니다.
               </p>
             </div>
 
@@ -218,24 +218,14 @@ export default function SkillsAndContactSection() {
                         </div>
                       </div>
 
-                      {/* Thin Cyan Proficiency Bar */}
-                      <div className="space-y-1.5 pt-1">
-                        <div className="flex items-center justify-between text-[11px] font-mono-tabular">
-                          <span className="text-zinc-500 dark:text-zinc-400">{tool.focus}</span>
-                          <span className="font-semibold text-[#0891B2] dark:text-[#22D3EE]">
-                            숙련도 {tool.proficiency}%
-                          </span>
-                        </div>
-                        <div className="h-1.5 w-full rounded-full bg-zinc-200 dark:bg-white/10 overflow-hidden">
-                          <motion.div
-                            initial={{ scaleX: 0 }}
-                            whileInView={{ scaleX: tool.proficiency / 100 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                            style={{ transformOrigin: 'left' }}
-                            className="h-full w-full rounded-full bg-[#0891B2] dark:bg-[#22D3EE]"
-                          />
-                        </div>
+                      {/* Factual Applied Projects Footer */}
+                      <div className="pt-3 border-t border-zinc-200/80 dark:border-white/10 flex items-center justify-between gap-2 text-[11px] font-mono-tabular">
+                        <span className="text-zinc-500 dark:text-zinc-400 truncate">
+                          {tool.appliedIn.slice(0, 2).join(' · ')}
+                        </span>
+                        <span className="font-semibold text-[#0891B2] dark:text-[#22D3EE] whitespace-nowrap shrink-0">
+                          적용 {tool.appliedIn.length}건
+                        </span>
                       </div>
                     </motion.button>
                   );
@@ -259,8 +249,8 @@ export default function SkillsAndContactSection() {
                       <span className="font-mono-tabular font-medium text-[#0891B2] dark:text-[#22D3EE] truncate">
                         {activeTool.categoryLabel} · {activeTool.focus}
                       </span>
-                      <span className="font-mono-tabular font-semibold text-[#0891B2] dark:text-[#22D3EE] whitespace-nowrap shrink-0">
-                        숙련도 {activeTool.proficiency}%
+                      <span className="font-mono-tabular font-semibold text-zinc-500 dark:text-zinc-400 whitespace-nowrap shrink-0">
+                        적용 {activeTool.appliedIn.length}건
                       </span>
                     </div>
                     <h3 className="text-xl font-bold text-zinc-950 dark:text-zinc-50 leading-snug">
@@ -270,7 +260,7 @@ export default function SkillsAndContactSection() {
 
                   <div className="space-y-1.5">
                     <h4 className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">
-                      아키텍처 운용 방식
+                      주로 사용하는 영역
                     </h4>
                     <p className="text-sm leading-relaxed text-zinc-800 dark:text-zinc-200">
                       {activeTool.summary}
@@ -279,7 +269,7 @@ export default function SkillsAndContactSection() {
 
                   <div className="p-4 rounded-xl border border-[#0891B2]/25 bg-[#0891B2]/[0.05] dark:border-[#22D3EE]/30 dark:bg-[#22D3EE]/[0.07] space-y-1.5">
                     <h4 className="text-xs font-semibold text-[#0891B2] dark:text-[#22D3EE]">
-                      실무 · 프로젝트 적용 인사이트
+                      적용 시 신경 쓰는 점
                     </h4>
                     <p className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-200">
                       {activeTool.capabilityNote}
@@ -296,10 +286,9 @@ export default function SkillsAndContactSection() {
                           key={proj}
                           className="flex items-center gap-2 font-mono-tabular text-xs text-zinc-900 dark:text-zinc-100"
                         >
-                          <span
-                            aria-hidden="true"
-                            className="w-1.5 h-1.5 rounded-full bg-[#0891B2] dark:bg-[#22D3EE] shrink-0"
-                          />
+                          <span aria-hidden="true" className="text-[#0891B2] dark:text-[#22D3EE]">
+                            ·
+                          </span>
                           <span>{proj}</span>
                         </li>
                       ))}
@@ -323,10 +312,10 @@ export default function SkillsAndContactSection() {
                   Contact
                 </p>
                 <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
-                  함께 AI 서비스를 만들어갈 기회를 기다립니다
+                  함께 일할 팀과 기회를 찾고 있습니다
                 </h2>
                 <p className="text-sm sm:text-[15px] leading-relaxed text-zinc-600 dark:text-zinc-400">
-                  Python · LLM · RAG · LangGraph 기반 AI 엔지니어링 및 풀스택 웹 개발 협업 문의는 아래 이메일이나 GitHub로 편하게 연락해 주세요.
+                  Python · LLM/RAG 연동 및 풀스택 웹 개발 관련 이야기나 협업 문의는 아래 이메일과 GitHub로 편하게 연락해 주세요.
                 </p>
               </div>
 

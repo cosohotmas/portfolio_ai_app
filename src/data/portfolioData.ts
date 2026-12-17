@@ -107,8 +107,8 @@ export interface ArsenalTool {
 }
 
 export const ROLE_TITLE_PRESETS = {
-  fullstack: 'AI Full-Stack Engineer · End-to-End Product Builder',
-  application: 'AI Application Engineer · LLM & RAG Systems',
+  fullstack: 'AI · Web Full-Stack 개발자',
+  application: 'AI Application · LLM/RAG 개발자',
 } as const;
 
 export type RoleTitleKey = keyof typeof ROLE_TITLE_PRESETS;
@@ -122,32 +122,27 @@ export const DEVELOPER_PROFILE = {
   roleTitle: ROLE_TITLE_PRESETS[ACTIVE_ROLE_TITLE],
   location: 'Busan, South Korea',
   headlineLead: '안녕하세요. 차백호입니다.',
-  headlineHighlight: '프론트엔드, 백엔드, 배포까지 서비스 전체 흐름을 책임지고 구현합니다.',
-  bio: '단순한 구현에 그치지 않고 Python, LLM, RAG, LangGraph를 서비스 아키텍처에 유기적으로 결합합니다. 실험적인 AI 모델을 실제 사용자가 체감할 수 있는 안정적인 웹 프로덕트로 완성하고 배포까지 끝까지 책임집니다.',
+  headlineHighlight: '필요한 문제를 풀기 위해 AI와 웹 서비스를 직접 만들고 배포합니다.',
+  bio: '화면 구현부터 Python 백엔드, 데이터 전처리, LLM·RAG 연동까지 서비스가 동작하는 흐름을 직접 만듭니다. 배포 이후 드러나는 오류와 불편함은 로그와 데이터를 보며 하나씩 고쳐 나갑니다.',
   coreStackSummary: ['Python', 'LLM', 'RAG', 'LangGraph', 'PyTorch', 'React / TypeScript'],
   email: 'cosohotmas@gmail.com',
   githubUrl: 'https://github.com/cosohotmas',
   githubHandle: 'github.com/cosohotmas',
   keyMetrics: [
     {
-      value: 'Gemini · RAG',
-      label: 'AI 에이전트 · 지식 그래프',
-      detail: 'RAG 공식 출처 검증 · LangGraph 상태 오케스트레이션',
+      value: '웹 · AI 구현',
+      label: '기획부터 배포까지',
+      detail: 'React/TypeScript 프론트엔드, FastAPI 백엔드, Vercel·Streamlit 배포',
     },
     {
-      value: 'End-to-End',
-      label: '기획 · 프론트 · 백엔드 · 배포',
-      detail: 'React/TypeScript · FastAPI · Firestore · Vercel 운영',
+      value: '실습 · 서비스 15건',
+      label: '기록 및 아카이브',
+      detail: '웹 서비스, 딥러닝/NLP 실습, 실무 관제 프로젝트를 아래에 정리했습니다.',
     },
     {
-      value: '15+',
-      label: 'AI · 데이터 · 웹 프로젝트',
-      detail: '집밖은여행 · 밤의 서재 · OpenNadeuli · CNN 등',
-    },
-    {
-      value: '1위 달성',
-      label: '사용자 중심 UI · SEO 최적화',
-      detail: '데이터 기반 UX 개선으로 카테고리 10위 → 1위 달성',
+      value: '교육 · 실무 이력',
+      label: '현장 기반 문제 해결',
+      detail: 'K-water 드론 관제, 이커머스 UI/SEO 정비, AI 심화 과정 수료',
     },
   ],
 };
@@ -155,58 +150,58 @@ export const DEVELOPER_PROFILE = {
 export const CORE_TRAITS: CoreTrait[] = [
   {
     index: '01',
-    hashTag: '#실험정신',
-    title: 'Experimental AI',
-    englishLabel: '실생활 문제 실험',
-    cardSummary: '아이디어를 가설에 두지 않고 Python · PyTorch · LLM으로 검증하는 실행력',
-    headline: '실생활 문제를 Python · LLM · RAG로 풀어내는 실험가',
+    hashTag: '01 · 프로토타입',
+    title: '직접 만들어 확인하기',
+    englishLabel: 'Prototyping',
+    cardSummary: '아이디어 단계에 머물지 않고 Python과 웹 UI로 작게라도 먼저 돌려봅니다.',
+    headline: '생각만 하기보다 작은 프로토타입으로 먼저 확인합니다',
     description:
-      '아이디어를 가설로만 남기지 않고 PyTorch, HuggingFace, Gemini API로 빠르게 프로토타이핑하여 실제 동작하는 AI 서비스로 검증합니다.',
-    proofMetric: 'CNN 손글씨 분류 · 서울 자전거 수요 예측 · CLIP 패션 검색 · 밤의 서재 등 구현',
+      '아이디어가 떠오르면 노트북이나 웹 화면으로 먼저 구현해 실제로 쓸 만한지 테스트합니다. 동작하는 결과를 보며 부족한 부분을 고치는 편입니다.',
+    proofMetric: 'CNN 손글씨 분류 · 서울 자전거 수요 예측 · CLIP 패션 검색 등 구현',
   },
   {
     index: '02',
-    hashTag: '#에이전트_워크플로우',
-    title: 'Agentic Flow',
-    englishLabel: 'LangGraph & RAG',
-    cardSummary: '지식 그래프·유사도 게이트·조건부 분기로 환각을 제어하는 에이전트 설계',
-    headline: '단순 프롬프트를 넘어 상태 기반 에이전트 흐름 설계',
+    hashTag: '02 · 근거 제한',
+    title: '출처 범위 안에서 답하기',
+    englishLabel: 'Grounded RAG',
+    cardSummary: 'LLM이 근거 없는 말을 지어내지 않도록 검색 기준과 출력 형식을 둡니다.',
+    headline: '그럴듯한 답변보다 확인된 출처를 남기려 합니다',
     description:
-      '공식 약관·문서 임베딩 검색(RAG)과 지식 그래프, LangGraph 조건부 분기·재시도 상한을 결합해 환각을 줄이고 일관된 응답 품질을 유지합니다.',
-    proofMetric: '집밖은여행 7대 수단 RAG & 4단계 지식 그래프 · LangGraph 무한루프 가드 구축',
+      '약관이나 문서 검색(RAG)을 붙일 때는 유사도 임계치와 출력 스키마를 두어, 근거 문서를 찾지 못하면 모른다고 답하거나 검색 출처를 함께 보여주도록 설계합니다.',
+    proofMetric: '집밖은여행 약관 RAG · CineMetric 하이브리드 검색 적용',
   },
   {
     index: '03',
-    hashTag: '#전체_흐름_책임',
-    title: 'End-to-End',
-    englishLabel: '프론트 · 백엔드 · 배포',
-    cardSummary: 'UI부터 백엔드 API, 데이터베이스, 프로덕션 배포까지 잇는 완결성',
-    headline: '프론트엔드부터 백엔드, 배포까지 끊김 없는 제품 완성도',
+    hashTag: '03 · 연결',
+    title: '사용할 수 있는 형태로 묶기',
+    englishLabel: 'Full-Stack Flow',
+    cardSummary: '모델 코드만 따로 두지 않고 화면, API, 저장소, 배포까지 이어 붙입니다.',
+    headline: '누구나 브라우저에서 바로 써볼 수 있게 배포합니다',
     description:
-      'AI 모델만 따로 존재하는 것이 아니라 사용자가 실제로 만지는 React/TypeScript UI, Python/FastAPI 서버, Firestore 연동 및 Vercel·Streamlit 배포까지 한 흐름으로 엮어냅니다.',
-    proofMetric: '집밖은여행 · 밤의 서재 · OpenNadeuli · AI-Titude 상용 웹 배포 운영',
+      '노트북 안에서만 도는 코드보다 실제로 링크를 눌러 써볼 수 있는 상태를 목표로 React/TypeScript 화면과 API, 데이터베이스, Vercel·Streamlit 배포까지 연결합니다.',
+    proofMetric: 'CineMetric · 집밖은여행 · 밤의 서재 · OpenNadeuli 배포 운영',
   },
   {
     index: '04',
-    hashTag: '#사용자_중심_UX',
-    title: 'User-Centric UX',
-    englishLabel: '사용자 경험 설계',
-    cardSummary: '기술의 복잡함은 감추고 명쾌한 경험과 실질적 가치를 전달하는 목적의식',
-    headline: '기술의 복잡함은 숨기고 사용자에게는 명쾌한 경험을 전달',
+    hashTag: '04 · 단순화',
+    title: '쓰는 사람 입장에서 덜어내기',
+    englishLabel: 'Usability',
+    cardSummary: '복잡한 옵션을 늘리기보다 처음 보는 사람도 막히지 않게 정리합니다.',
+    headline: '기능을 많이 넣기보다 쓰기 편한 흐름을 우선합니다',
     description:
-      '이커머스 UI 일관성 개선·SEO 최적화와 무장애(Barrier-Free) 동선 설계 경험을 바탕으로 사용자가 이탈하지 않고 직관적으로 가치를 얻는 인터페이스를 구현합니다.',
-    proofMetric: '이커머스 UI·SEO 최적화 카테고리 10위 → 1위 달성 · 무장애 여행 플래너 구현',
+      '쇼핑몰 UI·검색 구조 정비와 무장애 여행 플래너를 만들며 배운 기준입니다. 기술적인 설정은 뒤로 숨기고, 사용자가 다음 행동을 바로 알 수 있게 화면을 줄입니다.',
+    proofMetric: 'OpenNadeuli 무장애 동선 · AI-Titude 10단계 실습 가이드 구현',
   },
   {
     index: '05',
-    hashTag: '#끈기와_데이터',
-    title: 'Relentless Grit',
-    englishLabel: '끈기와 병목 해결',
-    cardSummary: '데이터 정제와 추론 지연의 원인을 시각화하며 끝까지 파고드는 집요함',
-    headline: '통계·데이터 병목을 끝까지 파고들어 해결하는 집요함',
+    hashTag: '05 · 원인 추적',
+    title: '추측 대신 로그와 수치 보기',
+    englishLabel: 'Debugging',
+    cardSummary: '예측 오차나 오류가 생기면 감으로 고치지 않고 분포와 실행 로그를 확인합니다.',
+    headline: '막히는 부분은 시각화와 로그 기록으로 원인을 좁힙니다',
     description:
-      '전처리 단계의 Data Leakage와 통계적 난관부터 Distil-Whisper 추론 속도, API 연동 문제까지 시각화하고 반복 검증하며 팀과 투명하게 소통합니다.',
-    proofMetric: 'Distil-Whisper 추론 6배 향상(WER < 1%) · K-water 드론 시계열 관제 구축',
+      '데이터 전처리 누수나 에이전트 무한 재시도, 음성 추론 지연 같은 문제를 겪을 때 Matplotlib 분포 플롯과 단계별 로그를 확인하며 원인을 찾고 재발 방지 조건을 추가했습니다.',
+    proofMetric: 'Scikit-learn 파이프라인 격리 · LangGraph 재시도 상한 추가',
   },
 ];
 
@@ -217,9 +212,9 @@ export const EDUCATION_EXPERIENCE: EducationExperienceItem[] = [
     organization: '코리아IT아카데미 (이스트캠프)',
     title: 'AI 엔지니어 / AI 휴먼 심화 과정 (7기)',
     period: '2026.06 – 2026.11',
-    status: '수료 / 심화',
+    status: '수료',
     description:
-      'Python 기초부터 Pandas/Seaborn 대용량 데이터 분석, PyTorch 딥러닝(CNN/시계열), LLM·RAG·LangGraph 기반 AI 서비스 개발까지 전 과정을 집중 수행했습니다.',
+      'Python 기초부터 Pandas/Seaborn 데이터 분석, PyTorch 딥러닝(CNN/시계열), LLM·RAG·LangGraph 기반 웹 서비스 제작 실습까지 과정을 수료했습니다.',
     skills: ['Python', 'LLM', 'RAG', 'LangGraph', 'PyTorch', 'Pandas'],
   },
   {
@@ -228,31 +223,31 @@ export const EDUCATION_EXPERIENCE: EducationExperienceItem[] = [
     organization: '한국수자원공사 (K-water) 협력 프로젝트',
     title: '드론 기반 댐 시설물 촬영 및 시계열 관제 시스템 개발',
     period: '2021.09 – 2022.09',
-    status: '프로젝트 수행',
+    status: '프로젝트 참여',
     description:
-      '국내 기술로 개발된 드론을 활용해 댐 시설물을 촬영하고, 카카오맵 API와 연동하여 시간 흐름에 따른 시설물 상태를 추적하는 시계열 관리 시스템을 구축했습니다.',
+      '드론으로 촬영한 댐 시설물 사진과 위치 데이터를 카카오맵 API 위에 표시하고, 날짜별로 시설물 변화 이력을 비교할 수 있는 웹 관제 화면을 개발했습니다.',
     skills: ['Drone Data', 'KakaoMap API', 'Time-Series', 'Web System'],
   },
   {
     id: 'ecommerce-seo-1st',
     type: '경력',
     organization: '자동차용품 브랜드 이커머스',
-    title: '브랜드 쇼핑몰 UI 설계 및 SEO 최적화 (카테고리 1위 달성)',
+    title: '브랜드 쇼핑몰 UI 정비 및 검색 최적화(SEO)',
     period: '2010.01 – 2011.02',
-    status: '성과 달성',
+    status: '실무 참여',
     description:
-      '11번가·옥션 등 오픈마켓 및 자사몰의 일관된 Form UI 설계와 검색엔진 최적화(C-Rank, 페이지랭크)를 적용해 1년 만에 카테고리 10위에서 1위로 도약시켰습니다.',
+      '11번가·옥션 등 오픈마켓과 자사몰의 상품 상세 및 입력 Form UI를 통일하고 검색 노출 구조를 정비해, 카테고리 내 상위 노출(10위권 → 1위)을 경험했습니다.',
     skills: ['UI Design', 'SEO', 'Conversion Optimization', 'User Retention'],
   },
   {
     id: 'ai-preprocessing-note',
     type: '교육',
     organization: '데이터 전처리 및 통계 학습 회고',
-    title: '통계적 데이터 정제와 AI 학습 품질 개선',
+    title: '데이터 전처리 및 기초 통계 학습',
     period: '2026.07 – 2026.08',
-    status: '핵심 역량화',
+    status: '학습 기록',
     description:
-      '초기 회귀·표본 분포·유의성 검정 개념의 난관을 Matplotlib/Seaborn 분포 시각화와 반복 실험으로 극복하며 AI 모델 성능을 좌우하는 깨끗한 데이터셋 설계 원칙을 체득했습니다.',
+      '회귀 분석과 표본 분포, 유의성 검정 개념이 처음에는 낯설어 Matplotlib·Seaborn으로 분포를 직접 그려보고 반복 확인하며 데이터 정제가 모델 결과에 미치는 영향을 익혔습니다.',
     skills: ['Statistics', 'Matplotlib', 'Seaborn', 'Data Cleaning'],
   },
 ];
@@ -470,32 +465,58 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'project-bam-seojae',
     category: 'ai',
-    categoryLabel: '생성형 AI · 실시간 TTS 스트리밍',
-    title: '밤의 서재 (Bam-Seojae) — AI 수면 동화 생성 & 실시간 낭독 서비스',
+    categoryLabel: 'AI 스토리텔링 · 오디오북 & 실시간 TTS',
+    title: '밤의 서재 (Bam-Seojae) — 공간별 오디오북 & 수면동화 낭독 서비스',
     shortTitle: '밤의 서재 (Bam-Seojae)',
     subtitle:
-      '오늘의 감정·무대·소재·낭독 시간을 바탕으로 짧은 수면 동화를 짓고, Web Audio API 기반 24kHz PCM 스트리밍과 Qwen TTS 캐시 파이프라인으로 들려주는 AI 스토리텔링 서비스',
-    role: 'AI 오디오 파이프라인 · 풀스택 개발 · 배포',
-    period: '2026 프로젝트',
+      '옥상·창가·카페의 서재 분위기에서 신간·단편 오디오북(여성 2인 교차·남성 낭독)을 듣거나, 오늘의 마음과 10가지 무대를 골라 AI 수면동화를 짓고 24kHz PCM 실시간 스트리밍으로 듣는 웹 서비스',
+    role: 'AI 오디오 파이프라인 · 프론트/백엔드 구현 · 배포',
+    period: '2026 업데이트',
     summary:
-      '하루를 조용히 정리하는 사용자를 위해 감정·무대 배경·이야기 소재·목소리·낭독 시간(2분/5분/10분)을 조합해 맞춤형 동화를 생성합니다. Python 백엔드와 React 프론트엔드를 결합해 24kHz PCM 오디오 청크 실시간 스트리밍 재생, TTS 캐시 조회(`/api/story/tts/cache-status`), 서비스 예산·요청 한도 가드레일까지 서비스 전 구간을 구현하고 Vercel에 배포했습니다.',
+      '공간 테마(옥상의 서재 · 창가의 서재 · 카페의 서재)와 배경음 위에서 신간 장편·단편 오디오북을 감상하고, 원하는 마음과 무대를 골라 새 수면동화를 즉석에서 생성해 들을 수 있는 서비스입니다.\n\n단편 작품은 로그인 없이도 여성 2인 교차·남성·기존 낭독 전환, 문단 클릭 이동, 배속(0.8x~1.5x)과 브라우저 책갈피를 지원하며, 신간 작품은 Google 로그인(`/api/library-auth/google`)으로 개인 서재 기록(`/api/library-auth/shelf`)을 이어서 관리합니다. 새 이야기 만들기에서는 6가지 마음·10가지 세계관 무대·50자 소재를 조합해 Web Audio API 24kHz Int16 PCM 스트리밍과 TTS 캐시 조회(`/api/story/tts/cache-status`)로 이야기를 읽어줍니다.',
     architectureHighlights: [
-      'Web Audio API(24kHz Int16 PCM 청크 버퍼링)와 스트림 리더를 결합한 끊김 없는 실시간 AI 낭독 플레이어 및 `AbortController` 타임아웃/중단 제어 구현',
-      'Qwen TTS 엔진 연동 및 `cacheOnly` 사전 검증(`/api/story/tts/cache-status`)으로 중복 음성 생성 비용 절감',
-      '브라우저·일일 예산·음성 한도 기반 서비스 가용성 가드레일(`/api/service-availability`)과 `prefers-reduced-motion` 접근성 지원',
+      '서재 공간 & 오디오북 리더: 옥상·창가·카페 테마별 Mixkit 배경음, 신간(`/api/rooftop-books`) Google 로그인 서재 연동, 단편 여성 2인 교차·남성 낭독 전환 및 문단 클릭 재생 구현',
+      '실시간 24kHz Int16 PCM 오디오 스트리밍: Web Audio API 청크 버퍼링(`AbortController` 중단 제어)과 배치 스트림(`/api/live-preview/batch`, `/api/stream-trial`) 연동',
+      'TTS 캐시 검증 & 운영 가드레일: Qwen TTS `cacheOnly` 사전 조회(`/api/story/tts/cache-status`)와 일일 예산·동시 접속 가용성 확인(`/api/service-availability`) 적용',
     ],
     logObservabilityUsed: [
       'Live Preview Diagnostics (/api/live-preview/diagnostics)',
-      'PCM Buffer & Playback Telemetry',
-      'Daily Budget & TTS Quota Guard',
+      'PCM Buffer & Underrun Tracking',
+      'Service Availability & Budget Check',
     ],
     keyOutcome:
-      'AI 텍스트 생성 · 실시간 PCM 오디오 스트리밍 · TTS 캐싱 및 예산 가드레일까지 풀스택 통합 배포 완료',
-    techStack: ['Python', 'React', 'TypeScript', 'Web Audio API', 'Qwen TTS', 'PCM Streaming', 'Vercel'],
+      '공간별 오디오북 리더 · Google 로그인 서재 · 마음/무대 기반 수면동화 생성 및 24kHz PCM 스트리밍 웹 서비스 배포',
+    techStack: ['Python', 'React', 'TypeScript', 'Web Audio API', 'Qwen TTS', 'PCM Streaming', 'Google Auth', 'Vercel'],
     githubUrl: 'https://github.com/cosohotmas/bam-seojae',
     demoUrl: 'https://bam-seojae.vercel.app/',
-    coverImage: '/assets/aistudio/image_9ee1e7ea.png',
-    coverAlt: '밤의 서재 실제 서비스 화면 — 하루를 조용히 접는 수면 동화 생성 서비스',
+    coverImage: '/assets/aistudio/bam_seojae_live_hero.jpg',
+    coverAlt: '밤의 서재 최신 라이브 화면 — 하늘 가까이 옥상의 서재 메인 히어로',
+    gallery: [
+      {
+        url: '/assets/aistudio/bam_seojae_live_hero.jpg',
+        label: '01. 옥상의 서재 · 공간 테마 메인',
+        caption:
+          '옥상·창가·카페의 서재 탭 전환, 배경음 켜기/끄기, 작품 고르기 및 Google 로그인·새 이야기 만들기 상단 내비게이션 화면입니다.',
+      },
+      {
+        url: '/assets/aistudio/bam_seojae_live_studio.jpg',
+        label: '02. 새로 들어온 신간 · Google 서재',
+        caption:
+          '전 6~8장 장편 오디오북(‘창가의 서재’, ‘첫눈이 내리면 옥상에서 만나요’) 목록과 여성 2인 교차 낭독·Google 로그인 후 듣기 안내 화면입니다.',
+      },
+      {
+        url: '/assets/aistudio/bam_seojae_live_reader.jpg',
+        label: '03. 서재에 놓인 단편 · 문단별 낭독기',
+        caption:
+          '단편 오디오북(‘봄이 먼저 내린 역’ 등)에서 기존/여성 2인 교차/남성 낭독 선택, 배속 조절, 책갈피 저장 및 문단 클릭 이동을 지원하는 플레이어입니다.',
+      },
+      {
+        url: '/assets/aistudio/bam_seojae_live_create.jpg',
+        label: '04. 새 이야기 만들기 · 수면동화 생성',
+        caption:
+          '오늘의 마음(6종), 이야기 무대(10종 세계관), 50자 소재 입력, 목소리·목표 시간(최대 1시간)을 선택해 새 수면동화를 생성하는 화면입니다.',
+      },
+    ],
     featured: true,
   },
   {
@@ -555,10 +576,10 @@ export const PROJECTS: ProjectItem[] = [
     architectureHighlights: [
       '공공데이터 기반 무장애 관광지·편의시설 데이터 정제 및 필터링 파이프라인 구축',
       '여행자 조건에 따른 규칙 기반 일정 추천 로직과 직관적인 일정표 UI 설계',
-      '프론트엔드부터 API 데이터 연동, Vercel 프로덕션 배포까지 단독 엔드투엔드 구현',
+      '프론트엔드 구성부터 공공데이터 API 연동, Vercel 배포까지 직접 구현',
     ],
     logObservabilityUsed: ['Vercel Deployment Logs', 'API Response Validation'],
-    keyOutcome: '무장애 관광 공공데이터를 실사용 가능한 웹 일정 플래너로 구현 및 Vercel 라이브 배포',
+    keyOutcome: '무장애 관광 공공데이터를 웹 일정 플래너로 구현 및 Vercel 배포',
     techStack: ['TypeScript', 'HTML/CSS', 'Public Data API', 'Rule-Based Engine', 'Vercel'],
     githubUrl: 'https://github.com/cosohotmas/OpenNadeuli',
     demoUrl: 'https://opennadeuli.vercel.app',
@@ -737,18 +758,18 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Distil-Whisper — 경량 고속 음성 인식(STT) 파이프라인',
     shortTitle: 'Distil-Whisper',
     subtitle:
-      '기존 Whisper 대비 최대 6배 빠른 추론 속도와 50% 경량화를 목표로 WER 1% 이내 정확도를 검증한 음성 인식 파이프라인',
-    role: 'AI 모델 최적화 · Python',
+      'Distil-Whisper 경량 모델(기존 Whisper 대비 경량화·추론 가속 구조)을 적용해 오디오 청크 분할 및 속도·오류율(WER)을 테스트한 STT 파이프라인',
+    role: 'STT 프로토타입 · Python',
     period: '2026 프로젝트',
     summary:
-      '실시간 AI 서비스에서 STT 추론 지연이 전체 응답 병목이 되는 문제를 해결하기 위해 Distil-Whisper 아키텍처를 테스트하고, 음성 분할·추론 속도 및 단어 오류율(WER)을 계측했습니다.',
+      '음성 입력 전사 시 발생하는 대기 시간을 줄이기 위해 Distil-Whisper 경량 모델을 적용해 보고, 오디오 청크 분할 처리와 전사 속도 및 단어 오류율(WER) 변화를 측정했습니다.',
     architectureHighlights: [
       'Knowledge Distillation 기반 Whisper 경량 모델 추론 파이프라인 구성',
-      '원본 Whisper 대비 모델 크기 50% 축소 및 추론 속도 6배 향상 벤치마크 검증',
+      '청크 단위 분할(chunk_length_s) 및 배치 설정에 따른 추론 속도·WER 측정 비교',
       '음성 기반 LLM/RAG 에이전트 입력 계층과의 연동을 위한 전사 출력 포맷 정제',
     ],
     logObservabilityUsed: ['WER Benchmark Metrics', 'Audio Chunk Inference Timing'],
-    keyOutcome: '경량 STT 파이프라인으로 추론 지연 단축 및 실시간 음성 인터페이스 기반 마련',
+    keyOutcome: '경량 STT 모델 적용을 통해 오디오 전사 대기 시간 단축 가능성 확인',
     techStack: ['Python', 'Distil-Whisper', 'PyTorch', 'HuggingFace', 'Audio Processing'],
     githubUrl: 'https://github.com/cosohotmas/distil-whisper',
     coverImage: '/src/assets/images/project_voice_cooking_visual_1795666504109.jpg',
@@ -854,16 +875,16 @@ export const POSTMORTEMS: PostmortemCase[] = [
     logClue: 'LangGraph Trace에서 Retriever 반환 청크 유사도(score < 0.42)가 낮은 상태에서도 Generator가 단정적 응답을 생성함을 포착',
     rootCause: '검색 유사도 임계치 필터(Threshold Gate) 부재 및 출력 스키마 검증 없이 자유 텍스트를 그대로 반환한 구조',
     solution: 'LangGraph 조건부 엣지에 Relevance Grader 노드를 추가해 저신뢰 청크를 걸러내고, 출처 ID 인용을 Pydantic 스키마로 강제',
-    impact: '근거 없는 환각 응답 차단 및 출처 검증 통과율 대폭 향상, 검색 실패 시 안전한 재질문/폴백 안내 제공',
+    impact: '근거 없는 응답 비율을 줄이고, 검색 실패 시 모호한 답변 대신 재질문 안내가 나가도록 개선',
     metricsBefore: '저신뢰 문서에서도 단정 응답 생성',
-    metricsAfter: '유사도 게이트 + 출처 인용 스키마 강제',
+    metricsAfter: '유사도 게이트 + 출처 인용 스키마 적용',
     techStack: ['Python', 'LangGraph', 'RAG', 'Pydantic', 'LLM'],
     filename: 'rag_guardrail_graph.py',
     beforeCode: `# [문제 원인] 검색 결과 검증 없이 바로 LLM에 전달하여 환각 발생
 docs = vector_store.similarity_search(query, k=4)
 response = llm.invoke(f"Context: {docs}\\nQuestion: {query}")
 return response.content`,
-    afterCode: `# [근본 해결] LangGraph 조건부 분기 + 유사도 임계치 & 출처 스키마 강제
+    afterCode: `# [해결 방법] 유사도 임계치 필터 + 출처 인용 스키마 적용
 scored_docs = vector_store.similarity_search_with_score(query, k=4)
 valid_docs = [doc for doc, score in scored_docs if score >= 0.72]
 if not valid_docs:
@@ -873,22 +894,22 @@ return structured_llm.invoke(build_cited_prompt(valid_docs, query))`,
   {
     id: 'postmortem-data-preprocessing',
     index: 'Case 02',
-    title: '수요 예측 모델: 데이터 누수(Leakage) 제거 및 통계 기반 피처 정제',
+    title: '수요 예측 모델: 데이터 누수(Leakage) 제거 및 전처리 파이프라인 분리',
     category: 'Data Preprocessing',
-    symptom: '학습 검증(Validation) 정확도는 높게 나왔으나 실제 신규 기상 입력 테스트에서 예측 오차가 급격히 증가',
-    logClue: 'Seaborn 분포 플롯과 상관행렬 점검 중 타깃 대여량과 직결된 사후 집계 컬럼 및 결측치 전처리 순서 오류 발견',
-    rootCause: 'Train/Test 분할 이전에 전체 데이터셋 기준으로 스케일링과 결측치 대체를 수행해 분포 정보가 누수됨',
-    solution: 'Scikit-learn Pipeline 내부로 전처리(Imputer, StandardScaler)를 캡슐화해 Train 폴드에만 fit을 수행하도록 재구성',
-    impact: '실제 테스트 환경에서 예측 일관성 확보 및 재현 가능한 ML 전처리 파이프라인 정립',
-    metricsBefore: 'Data Leakage로 실측 오차 편차 큼',
-    metricsAfter: 'Pipeline 격리로 안정적 일반화 성능 확보',
+    symptom: '학습 검증 정확도는 높게 나왔으나 새 입력 데이터 테스트에서 예측 오차가 크게 벌어짐',
+    logClue: 'Seaborn 분포 플롯과 상관행렬 확인 중 전체 데이터 기준 스케일링과 사후 집계 컬럼 혼입 발견',
+    rootCause: 'Train/Test 분할 전에 전체 데이터셋 기준으로 스케일링과 결측치 대체를 수행해 분포 정보가 섞임',
+    solution: 'Scikit-learn Pipeline 내부로 전처리(Imputer, StandardScaler)를 묶어 Train 폴드에만 fit 하도록 수정',
+    impact: '평가 점수의 과대 추정 원인을 제거하고 테스트 환경에서 일관된 전처리 흐름 유지',
+    metricsBefore: 'Data Leakage로 검증-실측 오차 편차 발생',
+    metricsAfter: 'Pipeline 분리로 평가 일관성 확보',
     techStack: ['Python', 'Pandas', 'Scikit-learn', 'Seaborn', 'Statistics'],
     filename: 'bike_demand_pipeline.py',
     beforeCode: `# [문제 원인] 분할 전 전체 데이터 스케일링으로 Data Leakage 발생
 X_scaled = StandardScaler().fit_transform(df[features])
 X_train, X_test, y_train, y_test = train_test_split(X_scaled, df[target])
 model.fit(X_train, y_train)`,
-    afterCode: `# [근본 해결] Train/Test 분할 후 Scikit-learn Pipeline으로 전처리 격리
+    afterCode: `# [해결 방법] Train/Test 분할 후 Scikit-learn Pipeline으로 전처리 분리
 X_train, X_test, y_train, y_test = train_test_split(df[features], df[target], test_size=0.2)
 pipeline = Pipeline([
     ("imputer", SimpleImputer(strategy="median")),
@@ -900,15 +921,15 @@ pipeline.fit(X_train, y_train)`,
   {
     id: 'postmortem-langgraph-loop',
     index: 'Case 03',
-    title: 'LangGraph 멀티스텝 에이전트: 무한 재시도 루프 및 상태 유실 방지',
+    title: 'LangGraph 멀티스텝 에이전트: 무한 재시도 루프 방지',
     category: 'Agent Orchestration',
-    symptom: '툴 호출 검증이 실패할 경우 에이전트가 동일 검색 쿼리를 반복 호출하며 토큰 비용과 응답 지연이 폭증',
-    logClue: 'Graph State 이벤트 로그에서 retry_count 증가 없이 동일 노드(researcher → critic → researcher)가 10회 이상 순환됨을 확인',
-    rootCause: 'StateGraph 상태 객체에 반복 횟수 상한(max_retries)과 직전 실패 피드백 누적이 없어 동일 판단을 반복함',
-    solution: 'AgentState에 retry_count와 error_feedback 필드를 추가하고, 조건부 엣지에서 상한 도달 시 Fallback 요약 노드로 강제 종료',
-    impact: '무한 루프 0건 달성, 불필요한 LLM 토큰 소모 차단 및 예측 가능한 응답 시간 보장',
-    metricsBefore: '검증 실패 시 무한 루프 · 타임아웃 위험',
-    metricsAfter: 'max_retries 가드 · 결정적 종료 보장',
+    symptom: '검증이 통과되지 않을 경우 에이전트가 같은 검색을 반복하며 토큰 사용량과 대기 시간이 계속 늘어남',
+    logClue: 'Graph State 로그에서 retry_count 제한 없이 동일 노드(researcher → critic)가 10회 이상 순환됨을 확인',
+    rootCause: 'StateGraph 상태 객체에 반복 횟수 상한(max_retries)이 없어 종료 노드로 빠지지 못함',
+    solution: 'AgentState에 retry_count 필드를 두고 조건부 분기에서 상한(3회) 도달 시 폴백 요약 노드로 종료',
+    impact: '재시도 상한 초과 시 안전하게 종료되어 불필요한 토큰 소모와 타임아웃을 방지',
+    metricsBefore: '검증 실패 시 반복 순환 · 타임아웃 위험',
+    metricsAfter: 'retry_count < 3 상한 적용 · 안전 종료',
     techStack: ['Python', 'LangGraph', 'StateGraph', 'LLM', 'FastAPI'],
     filename: 'agent_loop_guard.py',
     beforeCode: `# [문제 원인] 재시도 상한 없이 상태 결과만으로 루프 분기
@@ -916,7 +937,7 @@ def route_review(state: AgentState):
     if state["needs_revision"]:
         return "developer"
     return "reporter"`,
-    afterCode: `# [근본 해결] retry_count 상한 및 피드백 컨텍스트 기반 안전 종료
+    afterCode: `# [해결 방법] retry_count 상한 및 피드백 기반 폴백 종료
 def route_review(state: AgentState):
     if state["needs_revision"] and state["retry_count"] < 3:
         return "developer"
@@ -925,15 +946,15 @@ def route_review(state: AgentState):
   {
     id: 'postmortem-stt-latency',
     index: 'Case 04',
-    title: '음성 AI 파이프라인: Distil-Whisper 도입을 통한 STT 추론 병목 개선',
+    title: '음성 AI 파이프라인: Distil-Whisper 적용을 통한 STT 대기 시간 단축',
     category: 'Inference & Deployment',
-    symptom: '대용량 음성 입력을 전사할 때 기존 모델의 추론 지연으로 후속 LLM 응답까지 체감 대기 시간이 크게 길어짐',
-    logClue: '오디오 전처리 ~ 디코딩 구간 프로파일링 결과 전체 파이프라인 지연의 65% 이상이 STT 디코더 단계에서 발생',
-    rootCause: '단일 대형 모델에 긴 오디오 청크를 동기식으로 처리하며 경량화·배치 분할이 적용되지 않음',
-    solution: 'Distil-Whisper 경량 모델 전환 및 청크 단위 스트리밍 전처리 적용으로 정확도(WER 1% 이내)를 유지하며 속도 개선',
-    impact: '음성 인식 속도 최대 6배 향상 및 모델 크기 50% 절감으로 웹 서비스 연동 가능 수준 확보',
+    symptom: '긴 음성 파일을 전사할 때 모델 추론 대기 시간이 길어 후속 처리까지 체감 응답이 느려짐',
+    logClue: '구간별 시간 측정 결과 전체 처리 시간 중 절반 이상이 STT 디코더 단계에서 소요됨',
+    rootCause: '대형 모델에 긴 오디오를 분할 없이 동기식으로 전달해 추론 시간이 누적됨',
+    solution: 'Distil-Whisper 경량 모델과 청크 단위 배치 처리(chunk_length_s=25)를 적용',
+    impact: '전사 대기 시간을 줄여 웹 데모와 연계해 테스트할 수 있는 반응 속도를 확인',
     metricsBefore: '대형 모델 동기 추론 지연 누적',
-    metricsAfter: '6x 빠른 추론 · 모델 50% 경량화',
+    metricsAfter: '경량 모델 + 청크 분할로 지연 단축',
     techStack: ['Python', 'Distil-Whisper', 'PyTorch', 'HuggingFace'],
     filename: 'stt_distil_inference.py',
     beforeCode: `# [문제 원인] 대형 Whisper 모델로 전체 오디오를 블로킹 추론

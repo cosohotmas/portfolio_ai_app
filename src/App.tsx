@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
-import RuntimeStreamSection from './components/RuntimeStreamSection';
 import CorePhilosophySection from './components/CorePhilosophySection';
 import ProjectsSection from './components/ProjectsSection';
 import PostmortemSection from './components/PostmortemSection';
@@ -9,7 +8,7 @@ import SkillsAndContactSection from './components/SkillsAndContactSection';
 import Footer from './components/Footer';
 
 export default function App() {
-  const [theme, setTheme] = useState<'dark' | 'light'>('light');
+  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
 
   useEffect(() => {
     const root = document.documentElement;
@@ -40,7 +39,6 @@ export default function App() {
       <Navbar onContactClick={handleScrollToContact} />
       <main className="flex-1">
         <HeroSection theme={theme} onToggleTheme={handleToggleTheme} />
-        <RuntimeStreamSection />
         <CorePhilosophySection />
         <ProjectsSection />
         <PostmortemSection />

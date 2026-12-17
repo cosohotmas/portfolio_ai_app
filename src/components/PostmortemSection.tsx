@@ -115,13 +115,13 @@ export default function PostmortemSection() {
         <div>
           <div className="max-w-2xl space-y-2 mb-10">
             <p className="text-xs font-medium text-[#0891B2] dark:text-[#22D3EE]">
-              Root-Cause Postmortems
+              Troubleshooting Notes
             </p>
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
-              임시 조치 없이 장애의 뿌리를 제거한 기록
+              문제를 찾고 고쳤던 기록
             </h2>
             <p className="text-sm sm:text-[15px] text-zinc-600 dark:text-zinc-400">
-              로그 단서 포착부터 실행계획 분석, 동시성 가드, 인터셉터 설계까지 실제 현장에서 검증한 개선 사례입니다.
+              RAG 환각 제어, 데이터 누수 방지, 에이전트 재시도 제한, STT 대기 시간 단축 과정을 정리했습니다.
             </p>
           </div>
 
@@ -246,7 +246,7 @@ export default function PostmortemSection() {
                     </div>
                     <div className="rounded-xl border border-[#0E7490]/20 dark:border-[#22D3EE]/25 bg-[#F0FDFA]/50 dark:bg-[#22D3EE]/[0.05] p-4 space-y-1.5">
                       <dt className="text-xs font-semibold text-[#0E7490] dark:text-[#22D3EE]">
-                        개선 성과 (Impact)
+                        개선 결과 (Result)
                       </dt>
                       <dd className="text-xs sm:text-[13px] text-zinc-900 dark:text-zinc-100 font-semibold leading-relaxed break-keep">
                         {activeCase.impact}
@@ -317,13 +317,13 @@ export default function PostmortemSection() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
             <div className="space-y-2 max-w-2xl">
               <p className="text-xs font-medium text-[#0891B2] dark:text-[#22D3EE]">
-                Interactive Log Diagnostics
+                Log Troubleshooting Practice
               </p>
               <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
-                장애 로그 단서 추적 시뮬레이터
+                로그 원인 분석 연습기
               </h3>
               <p className="text-sm text-zinc-600 dark:text-zinc-400">
-                실제 프로젝트에서 겪었던 장애 로그 Preset을 선택하거나 스택 트레이스를 입력해, 어떤 단서로 근본 원인과 UX 수호 전략을 도출하는지 확인해보세요.
+                자주 겪었던 에러 로그 예시를 선택하거나 직접 입력해, 어떤 단서로 원인을 찾고 대응하는지 확인할 수 있습니다.
               </p>
             </div>
           </div>
@@ -440,7 +440,7 @@ export default function PostmortemSection() {
               <div className="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
                   <p className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">
-                    04. 사용자 UX 수호 전략
+                    04. 사용자 안내 방식
                   </p>
                   <p className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed">
                     {analysisResult.uxStrategy}

@@ -55,14 +55,14 @@ export default function CorePhilosophySection() {
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           className="text-center max-w-2xl mx-auto space-y-3 mb-10"
         >
-          <div className="inline-flex items-center justify-center px-3.5 py-1 rounded-full border border-[#0E7490]/30 dark:border-[#22D3EE]/35 bg-[#0E7490]/[0.08] dark:bg-[#22D3EE]/10 text-[11px] font-semibold tracking-wider text-[#0E7490] dark:text-[#22D3EE] uppercase">
-            CORE IDENTITY &amp; PHILOSOPHY
-          </div>
+          <p className="text-xs font-medium text-[#0E7490] dark:text-[#22D3EE]">
+            Work Principles
+          </p>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 break-keep">
-            개발자로서의 5가지 핵심 키워드
+            일하는 기준 5가지
           </h2>
           <p className="text-sm sm:text-[15px] leading-relaxed text-zinc-600 dark:text-zinc-400 break-keep">
-            AI 파이프라인 설계부터 사용자의 실제 경험까지, 프로덕트의 완성도를 지키는 제 가치관과 문제 해결 역량을 표현합니다.
+            프로젝트를 만들고 고쳐 나가며 스스로 세운 다섯 가지 작업 기준입니다.
           </p>
         </motion.div>
 
@@ -218,8 +218,8 @@ export default function CorePhilosophySection() {
               </div>
 
               <div className="lg:max-w-xs w-full rounded-xl border border-[#0E7490]/25 dark:border-[#22D3EE]/25 bg-gradient-to-br from-[#ECFEFF]/80 to-[#F8FAFC] dark:from-[#22D3EE]/[0.08] dark:to-[#141418] p-4 space-y-1.5 shrink-0">
-                <p className="text-[11px] font-semibold tracking-wider uppercase text-[#0E7490] dark:text-[#22D3EE]">
-                  VERIFIED PROOF
+                <p className="text-[11px] font-semibold text-[#0E7490] dark:text-[#22D3EE]">
+                  적용 사례
                 </p>
                 <p className="text-xs sm:text-[13px] font-semibold leading-relaxed text-zinc-900 dark:text-zinc-100 break-keep">
                   {activeTrait.proofMetric}
@@ -243,11 +243,11 @@ export default function CorePhilosophySection() {
                 Education &amp; Experience
               </p>
               <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 break-keep">
-                실전 교육과 현장 경험으로 다진 문제 해결 이력
+                교육 및 실무 이력
               </h3>
             </div>
             <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 max-w-md break-keep">
-              AI 심화 교육에서의 모델 실험부터 공공기관 드론 관제, 이커머스 UX·SEO 최적화까지 현장에서 검증한 기록입니다.
+              수료한 AI 교육 과정과 실제로 참여했던 프로젝트 기록입니다.
             </p>
           </motion.div>
 

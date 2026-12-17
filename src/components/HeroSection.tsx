@@ -129,7 +129,7 @@ export default function HeroSection({
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           className="pt-10 lg:pt-14 max-w-4xl space-y-6"
         >
-          <p className="inline-flex items-center font-mono-tabular text-xs sm:text-sm font-semibold text-[#0E7490] dark:text-[#22D3EE] bg-white/85 dark:bg-[#22D3EE]/10 border border-[#0E7490]/20 dark:border-[#22D3EE]/25 px-3 py-1 rounded-full backdrop-blur-xs shadow-xs">
+          <p className="font-mono-tabular text-xs sm:text-sm font-medium text-[#0E7490] dark:text-[#22D3EE]">
             {DEVELOPER_PROFILE.coreStackSummary.join(' · ')}
           </p>
 
@@ -161,7 +161,7 @@ export default function HeroSection({
               className="inline-flex items-center gap-2 min-h-[46px] px-5 py-2.5 rounded-xl text-sm font-semibold border border-zinc-300 dark:border-white/15 bg-white/95 dark:bg-white/[0.04] backdrop-blur-sm text-zinc-900 dark:text-zinc-200 hover:border-[#0E7490] hover:text-[#0E7490] dark:hover:border-white/40 dark:hover:bg-white/10 shadow-xs transition-all duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22D3EE]"
             >
               <Terminal className="w-4 h-4 text-[#0E7490] dark:text-[#22D3EE]" />
-              <span>Technical Arsenal 탐색</span>
+              <span>사용 기술 보기</span>
             </a>
 
             <a
@@ -175,19 +175,18 @@ export default function HeroSection({
           </div>
         </motion.div>
 
-        {/* Full-Width 4-Column Quantitative Proof Strip */}
-        <div className="mt-14 lg:mt-16 pt-8 border-t border-zinc-200/90 dark:border-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
+        {/* Full-Width 3-Column Factual Summary Strip */}
+        <div className="mt-14 lg:mt-16 pt-8 border-t border-zinc-200/90 dark:border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-6 lg:gap-8">
           {DEVELOPER_PROFILE.keyMetrics.map((metric, idx) => (
             <motion.div
               key={metric.label}
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.08 * idx, ease: [0.16, 1, 0.3, 1] }}
-              whileHover={{ y: -3 }}
-              className="rounded-2xl border border-zinc-200/90 dark:border-white/10 bg-white/85 dark:bg-[#141418]/80 backdrop-blur-sm p-4 sm:p-5 shadow-[0_2px_10px_-4px_rgba(9,9,11,0.06)] hover:border-[#0E7490]/40 dark:hover:border-[#22D3EE]/40 transition-colors space-y-1.5"
+              transition={{ duration: 0.35, delay: 0.06 * idx, ease: [0.16, 1, 0.3, 1] }}
+              className="space-y-1.5"
             >
               <div className="flex flex-wrap items-baseline gap-2">
-                <span className="font-mono-tabular text-lg sm:text-xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+                <span className="font-mono-tabular text-base sm:text-lg font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
                   {metric.value}
                 </span>
                 <span className="text-xs font-semibold text-[#0E7490] dark:text-[#22D3EE]">

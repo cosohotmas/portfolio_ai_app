@@ -213,13 +213,13 @@ export default function ProjectsSection() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div className="space-y-2 max-w-2xl">
             <p className="text-xs font-medium text-[#0891B2] dark:text-[#22D3EE]">
-              Selected Works
+              Projects
             </p>
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
-              AI 실험부터 실서비스 배포까지 완성한 프로젝트
+              직접 만든 프로젝트
             </h2>
             <p className="text-sm sm:text-[15px] text-zinc-600 dark:text-zinc-400">
-              카드를 클릭하면 아키텍처 설계 포인트, 검증 지표, 라이브 데모 및 GitHub 저장소를 확인할 수 있습니다.
+              카드를 누르면 구현 내용, 사용 기술, 라이브 화면과 GitHub 저장소를 볼 수 있습니다.
             </p>
           </div>
 
@@ -544,7 +544,7 @@ export default function ProjectsSection() {
 
               <div className="p-4 rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-white/[0.03] space-y-1">
                 <span className="text-xs font-medium text-[#0891B2] dark:text-[#22D3EE]">
-                  핵심 검증 성과
+                  요약
                 </span>
                 <p className="text-sm font-semibold text-zinc-950 dark:text-zinc-100">
                   {selectedProject.keyOutcome}
@@ -554,8 +554,8 @@ export default function ProjectsSection() {
               <div className="space-y-3">
                 <h4 className="text-sm font-bold text-zinc-950 dark:text-zinc-100">
                   {selectedProject.videoUrl
-                    ? '영상 연출 및 제작 하이라이트'
-                    : '아키텍처 및 문제 해결 하이라이트'}
+                    ? '영상 연출 및 제작 내용'
+                    : '주요 구현 내용'}
                 </h4>
                 <ul className="space-y-2.5 text-sm text-zinc-700 dark:text-zinc-300">
                   {selectedProject.architectureHighlights.map((item, idx) => (
@@ -574,10 +574,10 @@ export default function ProjectsSection() {
                   <div className="pt-5 border-t border-zinc-200 dark:border-white/10 space-y-3.5">
                     <div className="flex items-center justify-between gap-2">
                       <h4 className="text-sm font-bold text-zinc-950 dark:text-zinc-100">
-                        수익모델 & 확장 전략
+                        수익화 아이디어 (구상안)
                       </h4>
                       <span className="text-[11px] font-mono-tabular text-[#0891B2] dark:text-[#22D3EE]">
-                        BUSINESS MODEL
+                        MONETIZATION PLAN
                       </span>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -616,7 +616,7 @@ export default function ProjectsSection() {
               {selectedProject.logObservabilityUsed.length > 0 && (
                 <div className="pt-4 border-t border-zinc-200 dark:border-white/10 space-y-1.5">
                   <h4 className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">
-                    {selectedProject.videoUrl ? '제작 사양 · 디테일' : '활용한 로그 · 관측성 지표'}
+                    {selectedProject.videoUrl ? '제작 사양 · 디테일' : '참고한 지표 · 로그'}
                   </h4>
                   <p className="text-sm text-zinc-800 dark:text-zinc-200">
                     {selectedProject.logObservabilityUsed.join(' · ')}

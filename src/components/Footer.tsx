@@ -29,7 +29,7 @@ export default function Footer() {
             href="#skills"
             className="hover:text-zinc-950 dark:hover:text-white transition-colors"
           >
-            Technical Arsenal
+            사용 기술
           </a>
           <a
             href={DEVELOPER_PROFILE.githubUrl}
